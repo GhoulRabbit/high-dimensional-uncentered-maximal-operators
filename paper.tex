@@ -1,0 +1,2170 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Var}{Var}
+\hypersetup{pdftitle={Sharp exponential growth of uncentered maximal operators in high dimensions},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp exponential growth of uncentered\\ maximal operators in high dimensions\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that the exponential lower bound of Grafakos and
+Montgomery-Smith for the uncentered Hardy--Littlewood maximal operator
+over Euclidean balls has the optimal base. For \(1<p<\infty\) and
+\(a=1-1/p\), its \(L^p(\R^d)\) norm is
+\[
+  \left(\frac{4a^a}{(1+a)^{1+a}}\right)^{d/2}\exp(O_p(\log d)).
+\]
+On radial inputs their lower bound is asymptotically exact, including
+the leading constant. More generally, we obtain a formula for the
+logarithm of the norm at every aperture \(0\le\alpha\le1\), uniformly
+over radial log-concave probability densities of unit second moment.
+On radial inputs we determine the leading factor above the critical
+scale by a one-dimensional Gaussian integral operator.
+The ball and the radial exponential give the smallest and largest
+exponential rates. Dimension-free bounds hold precisely for
+\(\alpha=O(d^{-1/2})\). At this scale the averages converge to heat
+averages in maximal operator norm, uniformly in the direction of
+displacement. The radial norm has a one-dimensional limit.
+A comparison with a single scale gives the exponential
+base for Cartesian powers of every symmetric convex body. For cubes
+the base is strictly larger than for Euclidean balls at full aperture.
+We also answer Question (1.27) of Ciccone and Wróbel.
+All four limits for centered operators on radial inputs equal \(p/(p-1)\).
+
+\section{The aperture and the dimension}
+
+Unless stated otherwise, \(1<p<\infty\) is fixed and \(d\) is a
+positive integer. All large-dimension limits are taken with this
+same \(p\). Let \(B_d\) denote the uniform probability measure on the unit
+Euclidean ball in \(\R^d\). For a probability measure \(K\), write
+\[
+ A^K_{t,h} f(x)=\int f(x+t(y+h))\dd K(y),\qquad
+ \M_{K,\alpha}f(x)=\sup_{t>0,\,|h|\le\alpha} A^K_{t,h}|f|(x).
+\]
+For \(K=B_d\) the point \(x\) is at distance at most \(\alpha t\)
+from the center of the averaging ball of radius \(t\). Thus
+\(\alpha=0\) gives the centered operator and \(\alpha=1\) gives
+the uncentered operator. Intermediate apertures occur, for example,
+in the lower norm inequalities of Ivanisvili, Jaye and Nazarov
+\cite{IJN}. We study the operator norm, the supremum of the norm ratio.
+Write \(N_p(K,\alpha)\) for this norm and \(N_p^\rad(K,\alpha)\) for
+the supremum restricted to radial functions. We work first with
+continuous compactly supported data. In the bounded cases the
+estimates extend by density. For measures with bounded integrable
+density the averages of \(L^p\) functions depend continuously on
+\((t,h)\) for \(t>0\), by continuity of translations and dilations
+in the dual space.
+
+Grafakos and Montgomery-Smith \cite[eq.~(14)]{GMS} proved exponential
+growth for the uncentered operator. Their test uses the ball with
+diameter from \(0\) to \(x\) and a truncation of \(|y|^{-d/p}\).
+With \(p'=p/(p-1)\), \(a=1/p'\) and \(s_j=|S^j|\), the integral
+in their formula gives, for \(d\ge2\),
+\begin{equation}\label{eq:old}
+ L_{d,p}=2^{d-1}p'\frac{s_{d-2}}{s_{d-1}}\,
+ \mathrm B\left(\frac{ad+1}{2},\frac{d-1}{2}\right).
+\end{equation}
+Here we use \(\mathrm B(x,y)=\int_0^1 t^{x-1}(1-t)^{y-1}\dd t\).
+An upper bound follows by
+applying Hölder's inequality on each ball and doubling its radius
+to recenter it at \(x\). For \(1<q<p\) the resulting factor is
+\(2^{d/q}\) times the \(1/q\) power of the centered norm on
+\(L^{p/q}\). Even as \(q\) approaches \(p\), this loses exponentially.
+At \(p=2\), for instance, the base from that comparison is
+\(\sqrt{2}\), whereas the base in \eqref{eq:old} is
+\((64/27)^{1/4}\).
+
+\begin{theorem}\label{th:gms}
+For every fixed \(1<p<\infty\),
+\begin{align}
+ \lim_{d\to\infty}N_p(B_d,1)^{1/d}
+   &=2\left(\frac{a^a}{(1+a)^{1+a}}\right)^{1/2},\label{eq:gms}\\
+ N_p^\rad(B_d,1)&=(1+o(1))L_{d,p}.\label{eq:radgms}
+\end{align}
+In particular the radial norm is asymptotic to the \(d\)-th power
+of the base in \eqref{eq:gms} times \(p'\sqrt{(1+a)/2}\).
+\end{theorem}
+
+The relevant part of an off-center ball is a small cap on each
+sphere about \(x\). Hölder's inequality on that sphere preserves the
+fraction of its area in the ball. The resulting radial weight
+decreases for balls containing \(x\), so a centered maximal estimate
+still applies. For balls missing \(x\) one short additional estimate
+controls the increasing part. The exponent obtained in this way is
+\begin{equation}\label{eq:phi}
+ \phi_p(b)=\max_{-1<z<1}
+ \left\{\frac{\log(1+b^2+2bz)}{2p}
+                  +\frac a2\log(1-z^2)\right\},\qquad b\ge0.
+\end{equation}
+In the lower bound a different angle occurs. Optimizing the scale of
+the test ball at that angle gives exactly the same function.
+
+Let \(\K_d\) consist of the radial log-concave probability densities
+on \(\R^d\) normalized by \(\int |y|^2\dd K(y)=1\). We identify
+densities with their measures. For \(Y\) of law \(K\), put \(R=|Y|\)
+and define
+\[
+ J_{d,p}(K,\alpha)=\E\exp\{d\phi_p(\alpha/R)\},\qquad
+ D=1+d\alpha^2.
+\]
+The notation \(\asymp_p\) means two-sided bounds by positive
+constants depending only on \(p\).
+
+\begin{theorem}\label{th:profile}
+Uniformly in \(d\ge1\), \(K\in\K_d\) and \(0\le\alpha\le1\),
+\begin{equation}\label{eq:profile}
+ J_{d,p}(K,\alpha)\ \asymp_p\ N_p^\rad(K,\alpha)
+ \ \le\ N_p(K,\alpha)\ \le\ C_p D^{7/(2p)}J_{d,p}(K,\alpha).
+\end{equation}
+For the unit ball the same estimates hold with \(J_{d,p}\)
+replaced by \(\exp(d\phi_p(\alpha))\).
+\end{theorem}
+
+For \(\sqrt d\,\alpha\to\infty\) we determine the ratio
+\(N_p^\rad/J_{d,p}\) up to \(o(1)\). For a ball the factor is
+explicit in Theorem~\ref{th:radball}. In general it depends on
+the fluctuations of the radius under the exponential tilt in \(J\).
+Theorem~\ref{th:factor} expresses this dependence through a family
+of translated Gaussians on the line. In particular, if in addition
+\(\alpha\to0\), this ratio tends uniformly in \(K\) to
+\[
+ \begin{cases}
+ (p-1)^{(p-2)/(2p)},&1<p<2,\\[2pt]
+ 1,&p\ge2 .
+ \end{cases}
+\]
+
+The normalization fixes a common length for the displacement.
+The normalized ball has radius \(\sqrt{1+2/d}\). The radial
+exponential in \(\K_d\) has density proportional to
+\(\exp(-\sqrt{d(d+1)}\,|y|)\). Set
+\begin{equation}\label{eq:psi}
+ \psi_p(\alpha)=\max_{r>0}\{\phi_p(\alpha/r)+\log r+1-r\}.
+\end{equation}
+
+\begin{theorem}\label{th:extreme}
+Uniformly for \(0\le\alpha\le1\),
+\begin{align*}
+ \inf_{K\in\K_d}\log N_p(K,\alpha)
+    &=d\phi_p(\alpha)+O_p(\log(2+d\alpha^2)),\\
+ \sup_{K\in\K_d}\log N_p(K,\alpha)
+    &=d\psi_p(\alpha)+O_p(\log(2+d\alpha^2)).
+\end{align*}
+The normalized ball and the radial exponential attain the respective
+estimates to the indicated precision. For radial inputs the errors
+are \(O_p(1)\). For each \(\alpha>0\) the two rates are distinct.
+For any \(K_d\in\K_d\), dimension-free bounds for
+\(\M_{K_d,\alpha_d}\), \(0\le\alpha_d\le1\), hold if and only if
+\(\sup_d\sqrt d\,\alpha_d<\infty\). If \(\alpha_d\to0\) and
+\(d\alpha_d^2\to\infty\), then uniformly over these kernels,
+\[
+ \log N_p(K_d,\alpha_d)\sim\log N_p^\rad(K_d,\alpha_d)
+       \sim\frac{d\alpha_d^2}{2(p-1)} .
+\]
+\end{theorem}
+
+At the transition \(\alpha=c/\sqrt d\), logarithmic estimates no
+longer determine even the limiting norm. Let \(G_d\) be the centered
+Gaussian with covariance \(I_d/d\). Ciccone and Wróbel
+\cite[Theorems 1.1 and 1.3]{CW} compared centered radial log-concave
+averages and spherical averages to heat averages. For a moving
+center the multiplier acquires a phase depending on a direction
+chosen separately at every \(x\) and scale. We control all directions
+at once by projecting the angular variable onto polynomials of
+bounded degree.
+
+\begin{theorem}\label{th:transfer}
+For every \(C<\infty\) and \(1<p<\infty\),
+\begin{equation}\label{eq:transfer}
+ \lim_{d\to\infty}\ \sup_{K\in\K_d}
+ \left\|\sup_{t>0,\ |h|\le C/\sqrt d}
+            |A^K_{t,h}-A^{G_d}_{t,h}|\right\|_{p\to p}=0 .
+\end{equation}
+This also holds for \(B_d\). If \(\sqrt d\,\alpha_d\to c<\infty\),
+then \(N_p(K,\alpha_d)\) tends uniformly in \(K\in\K_d\) to
+\[
+ \Lambda_p(c)=\sup_{k\ge1}N_p(G_k,c/\sqrt k).
+\]
+This continuous function satisfies
+\begin{equation}\label{eq:lambda}
+ \max\{p',e^{c^2/(2(p-1))}\}\le\Lambda_p(c)
+ \le\inf_{1<q<p}\left(\frac{p}{p-q}\right)^{1/q}
+                    e^{c^2/(2(q-1))}.
+\end{equation}
+\end{theorem}
+
+At \(c=0\) the heat norm is \(p'\) in every dimension by
+Ciccone, Hormozi, Madrid, Niksiński and Wróbel
+\cite[Theorem 1.1 and Corollary 4.1]{CHMNW}. The expression
+\(\Lambda_p(c)\) for positive \(c\) is a variational description.
+The bounds in \eqref{eq:lambda} leave its exact value open.
+For radial inputs Theorem~\ref{th:criticalrad} identifies the
+limiting norm by a single maximal operator on the line, including
+its precise asymptotic as \(c\to\infty\).
+
+\begin{corollary}\label{cor:rad}
+All four limits in Ciccone and Wróbel's Question (1.27)
+\cite[p.~8]{CW} equal \(p'\). In fact the centered norms restricted
+to radial inputs tend uniformly to \(p'\) over all rotation-invariant
+probability measures on \(\R^d\) with no mass at the origin.
+\end{corollary}
+
+The role of the shape of the averaging body is especially clear
+for Cartesian powers. For a symmetric convex body \(K\subset\R^k\)
+let \(F_p(K,b)\) be the norm of the supremum over translates by
+\(h\in bK\) of the normalized average on \(K\). Allowing all
+simultaneous dilations of the averaging and translation sets gives
+a norm \(U_p(K,b)\). In Section~\ref{sec:product} we prove
+\[
+ F_p(K,b)^n\le U_p(K^n,b)
+  \le C_p(nk\log(2nk))^{1/p} F_p(K,b)^n .
+\]
+The one-dimensional factor for cubes satisfies
+\(\log F_p([-1,1],b)=3b^2/(2(p-1))+O_p(b^3)\).
+Thus the quadratic term in the exponential rate is three times
+that for balls. Its sharp coefficient follows from a variation
+estimate for interval averages in terms of their Jensen deficit.
+
+We prove the centered corollary separately in Section~\ref{sec:shell}.
+The only lower bound it needs from the recent sharp norm theory is
+the one-dimensional heat bound, for which we also give a direct
+averaging argument. The radial asymptotic \eqref{eq:radgms}
+requires an additional localization in logarithmic radius.
+
+\section{An angular optimization}
+
+Write \(H_b(z)\) for the expression in braces in \eqref{eq:phi}
+and \(z_b\) for its maximizer. Its second derivative is at most
+\(-a\), and the stationarity equation is
+\begin{equation}\label{eq:z}
+ b(1-z_b^2)=(p-1)z_b(1+b^2+2bz_b).
+\end{equation}
+Thus \(0\le z_b\le z_1=1/(2p-1)\), since \(b/(1+b^2)\) is
+largest at \(1\). In particular
+\[
+ \phi_p(1)=\tfrac12\log\frac{4a^a}{(1+a)^{1+a}},
+ \qquad
+ \phi_p(b)=\frac{b^2}{2(p-1)}+O_p(b^4)\quad(b\to0).
+\]
+The expansion follows from \(z_b=b/(p-1)+O_p(b^3)\).
+The implicit function theorem also gives smooth dependence on
+\(b\) and \(p\), including at \(b=0\). In particular, for fixed
+\(B<\infty\) and \((p+1)/2\le q\le p\),
+\begin{equation}\label{eq:pchange}
+ |\phi_q(b)-\phi_p(b)|\le C_{p,B}(p-q)b^2
+              \qquad(0\le b\le B).
+\end{equation}
+
+The next curvature bound will keep an exponential tilt of the
+radius law concentrated. The tilt can move its mode by a distance
+of order one, so concentration of the original radius alone would
+not suffice.
+\begin{lemma}\label{lem:curvature}
+For \(b>0\) let \(m(b)=pb\phi_p'(b)\). Then \(0<m(b)<1\) and
+\begin{equation}\label{eq:m}
+ b^2=\frac{m(p-1+m)}{(1-m)(p-m)}.
+\end{equation}
+There is \(\kappa_p>0\) such that, for all \(r>0,\ \alpha\ge0\),
+\begin{equation}\label{eq:curvature}
+ \frac{\mathrm d^2}{\mathrm dr^2}\big[\log r+\phi_p(\alpha/r)\big]
+ \le-\frac{\kappa_p}{r^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With \(z=z_b,\ L=1+b^2+2bz\), differentiation at the optimum
+gives \(m=b(b+z)/L\) and \(1-m=(1+bz)/L\). Consequently
+\[
+ m(1-m)=\frac{b^2(1-z^2)}{L^2}+\frac{bz}{L}
+        =\frac{pbz}{L},
+\]
+by \eqref{eq:z}. Subtracting \(bz/L\) from numerator and
+denominator of \(m/(1-m)\) gives \eqref{eq:m}.
+Logarithmic differentiation yields
+\[
+ \frac{\mathrm d\log b}{\mathrm dm}
+  =\frac12\left(\frac1m+\frac1{p-1+m}
+                 +\frac1{1-m}+\frac1{p-m}\right)>\frac1{p-m}.
+\]
+Thus \(\dot m=\mathrm dm/\mathrm d\log b<p-m\). The positive
+difference \(p-m-\dot m\) is bounded away from zero since
+\(\dot m\to0\) at both endpoints. Multiplying the derivative in
+\eqref{eq:curvature} by \(r^2\) gives
+\(-(p-m-\dot m)/p\) at \(b=\alpha/r\). The case \(\alpha=0\)
+is immediate.
+\end{proof}
+
+We record a second form of the optimization suited to radial
+inputs. Take a sphere of radius \(1\) with center at distance
+\(b_0>0\) from the origin and evaluate its average at distance
+\(v>0\), with \(|v-b_0|\le b\). Set
+\[
+ w=1/b_0,\quad \eta=v-b_0,\quad
+ Q(w,z)=1+w^2-2wz,\quad
+ u=\tfrac12\log Q(w,z)-\log(1+\eta w).
+\]
+The variable \(z\) is the cosine of the angle from the inward
+radial direction at the center. Then \(u\) is the logarithm of
+the ratio of the sampled radius to \(v\). Define
+\[
+ X(w,\eta,z)=\tfrac12\log(1-z^2)-u/p,\qquad
+ w_b=\frac{b+z_b}{1+bz_b}.
+\]
+The following square identity is the link between the two angles.
+For \(-1<z<1\),
+\begin{align}
+ &Q(w,z)(1+b^2+2bz)-(1+bw)^2(1-z^2)\notag\\
+ &\hspace{46mm}=\big((1+bz)w-b-z\big)^2.\label{eq:square}
+\end{align}
+It shows that \(X(w,\eta,z)\le H_b(z)\le\phi_p(b)\), with
+equality at \((w_b,b,z_b)\). For \(b=0\) we include \(w=0\)
+as a limit. On \(0\le b\le B\), \(w_b\asymp_{p,B} b\).
+Moreover, uniformly for \(0\le w\le W<\infty\) and
+\(|\eta|\le b,\ 1+\eta w>0\), there exists \(c=c(p,B,W)>0\)
+such that
+\begin{equation}\label{eq:gap}
+ X(w,\eta,z)\le\phi_p(b)
+ -c\big((z-z_b)^2+(w-w_b)^2+\ell\big),\qquad
+ \ell=\log\frac{1+bw}{1+\eta w}.
+\end{equation}
+Indeed, \(\eta\) contributes exactly \(-\ell/p\). For \(\eta=b\),
+using \(\log(1-s)\le-s\) in \eqref{eq:square} bounds
+\(X-H_b\) by a negative constant times the square on the right.
+Replacing \(z\) in that square by \(z_b\) changes its linear factor
+by at most \((1+BW)|z-z_b|\). This and
+\(H_b(z)\le\phi_p(b)-a(z-z_b)^2/2\) prove the claim.
+
+\section{Spherical caps and the unrestricted upper bound}
+
+\begin{proposition}\label{prop:ball}
+For fixed \(B<\infty\) and \(0\le b\le B\),
+\[
+ N_p(B_d,b)\le C_{p,B}(1+db^2)^{7/(2p)}\exp(d\phi_p(b)).
+\]
+For all \(b\ge0\) and any fixed \(1<q<p\), we also have
+\(N_p(B_d,b)\le C_{p,q}(1+b)^{d/q}\).
+\end{proposition}
+
+\begin{proof}
+Use the centered estimate
+\begin{equation}\label{eq:centered}
+ N_s(B_d,0)\le C\left(\frac{s}{s-1}\right)^3,\qquad 1<s<\infty,
+\end{equation}
+as recorded in \cite[eq.~(1.23)]{CW} from the order-two case
+of \cite[Theorem 1.2]{KWZ}. The second assertion follows by
+Hölder's inequality and the containment
+\(h+B(0,1)\subset B(0,1+b)\) for \(|h|\le b\).
+
+Fix \(h\) of length \(\beta\in(0,b]\) and let \(C_\beta(r)\)
+be the fraction of the sphere of radius \(r\) lying in
+\(h+B(0,1)\). In terms of normalized surface measure \(\sigma_d\)
+on \(S^{d-1}\), it equals
+\[
+ C_\beta(r)=\sigma_d\{\theta_1\ge T(r)\},\qquad
+ T(r)=\frac{r^2+\beta^2-1}{2r\beta}.
+\]
+For \(0\le T\le1\),
+\begin{equation}\label{eq:cap}
+ \sigma_d\{\theta_1\ge T\}\le\tfrac12(1-T^2)^{(d-1)/2}.
+\end{equation}
+To see this, normalize a vector of independent standard Gaussians
+by its length. Conditional on the last \(d-1\) coordinates, the
+first must exceed their Euclidean norm times \(T/\sqrt{1-T^2}\).
+The Gaussian tail bound \(\Prob(Z\ge y)\le e^{-y^2/2}/2\)
+for \(y\ge0\), followed by integration, gives \eqref{eq:cap}.
+We also use the sharper estimate
+\begin{equation}\label{eq:capsharp}
+ \sigma_d\{\theta_1\ge T\}\le
+       C(1+\sqrt d\,T)^{-1}(1-T^2)^{(d-1)/2}.
+\end{equation}
+For \(T>0\), integrate the coordinate density
+\(k_d(1-z^2)^{(d-3)/2}\) against \(z/T\) on \([T,1]\).
+Here \(k_d=s_{d-2}/s_{d-1}\le C\sqrt d\), so the resulting bound
+is \(C(\sqrt d\,T)^{-1}(1-T^2)^{(d-1)/2}\). Combine it with
+\eqref{eq:cap}. We take \(d\ge2\), the one-dimensional bound
+in the proposition following directly by enlargement.
+
+If \(\beta\le1\) the fraction decreases with \(r\). Otherwise,
+on \(0<r<r_0=\sqrt{\beta^2-1}\) replace it by its maximum
+\(C_\beta(r_0)\). Write \(\widetilde C_\beta\) for the resulting
+nonincreasing majorant, keeping \(C_\beta\) unchanged when
+\(\beta\le1\). Put \(a_q=1-1/q\) and
+\[
+ I_q(\beta)=d\int_0^\infty r^{d-1}\widetilde C_\beta(r)^{a_q}\dd r.
+\]
+Applying Hölder's inequality on each sphere bounds the shifted
+average by
+\[
+ d\int_0^\infty r^{d-1}\widetilde C_\beta(r)^{a_q}
+ \left(\int |f(x+tr\theta)|^q\dd\sigma_d(\theta)\right)^{1/q}\dd r.
+\]
+Jensen's inequality for this weight divided by \(I_q(\beta)\)
+and the layer-cake representation of a decreasing radial weight
+give the bound
+\begin{equation}\label{eq:point}
+ I_q(\beta)\big(\M_{B_d,0}(|f|^q)(x)\big)^{1/q}.
+\end{equation}
+For \(\beta=0\) the same holds with \(I_q(0)=1\).
+
+We estimate \(I_q\) uniformly for \((p+1)/2\le q\le p\).
+The replacement interval contributes at most
+\(r_0^d\beta^{-a_q(d-1)}\le C_B e^{d\phi_q(\beta)}\) by
+\eqref{eq:cap} and \(\phi_q(\beta)\ge q^{-1}\log\beta\).
+The remaining range \(r\le1\) contributes at most one. For \(r>1\)
+on the remaining support, set
+\[
+ z=\frac{r^2-1-\beta^2}{2\beta}.
+\]
+Then \(r\dd r=\beta\dd z,\ -1\le z\le1\) and
+\(1-T(r)^2=(1-z^2)/r^2\). Since \(T(r)>0\) here,
+\eqref{eq:cap} bounds this last contribution by
+\[
+ d\beta\int_{-1}^1
+     \left[(1+\beta^2+2\beta z)^{1/(2q)}
+                    (1-z^2)^{a_q/2}\right]^{d-1}\dd z
+ \le C_p\sqrt d\,\beta e^{(d-1)\phi_q(\beta)} .
+\]
+We dropped \(1/r\le1\) before extending the integral. The last
+inequality follows from the uniform negative second derivative
+of the logarithm of the bracket. We can improve this bound to
+\begin{equation}\label{eq:capintegral}
+ I_q(\beta)\le C_{p,B}(1+\sqrt d\,\beta)^{1/q}
+                       e^{d\phi_q(\beta)} .
+\end{equation}
+Indeed for \(z\ge-\beta/2\) we have
+\(T(r)=(\beta+z)/r\ge\beta/(2(1+B))\), so \eqref{eq:capsharp}
+gains \((1+\sqrt d\,\beta)^{-a_q}\) up to a constant. On the
+remaining part \(z<-\beta/2\) the Gaussian integral gains
+\(C_pe^{-c_p d\beta^2}\) since the maximizer is nonnegative.
+
+Taking suprema in \eqref{eq:point} and using monotonicity of
+\(\phi_q\) gives
+\[
+ N_p(B_d,b)\le C_{p,B}(1+\sqrt d\,b)^{1/q}
+         e^{d\phi_q(b)}\left(\frac{p}{p-q}\right)^{3/q}.
+\]
+Take \(q=p-(p-1)/(2+db^2)\) and use \eqref{eq:pchange} and
+\((1+db^2)^{1/q-1/p}\le C_p\). This proves the first assertion.
+\end{proof}
+
+\section{The radial norm of shifted ball averages}\label{sec:radial}
+
+The cap estimate allows the function to concentrate independently
+on each favorable cap. For radial data the averages can instead be
+compared to a single convolution in logarithmic radius. In the range
+\(\sqrt d\,b\to\infty\) this determines the leading constant.
+Define
+\begin{equation}\label{eq:A}
+ A_p(b)=\big[(1-z_b^2)(1-(2p-1)z_b^2)\big]^{-1/2},
+ \qquad \lambda_p(b)=b\phi_p'(b).
+\end{equation}
+There is a further factor due to motion of the averaging sphere.
+For \(0\le r<1\) put
+\begin{equation}\label{eq:joint}
+ r_p(b)=\frac{1-(2p-1)^2z_b^2}{p(1-(2p-1)z_b^2)},\qquad
+ \mathcal C_p(r)=
+ \begin{cases}
+  1,&0\le r\le a,\\[2pt]
+  [p(1-r)]^{-1/(2p)}(a/r)^{a/2},&a<r<1.
+ \end{cases}
+\end{equation}
+Throughout the paper \(\mathcal C_p(r)\) is the displayed function.
+Since \(0\le r_p(b)\le1/p\), this factor equals one for \(p\ge2\).
+It also equals one at \(b=1\) for all \(p\), since \(r_p(1)=0\).
+
+\begin{theorem}\label{th:radball}
+Uniformly for \(d\ge1\) and \(0\le b\le B<\infty\),
+\(N_p^\rad(B_d,b)\asymp_{p,B} e^{d\phi_p(b)}\).
+Along every sequence in this range with \(\sqrt d\,b\to\infty\),
+\begin{equation}\label{eq:sharpball}
+ N_p^\rad(B_d,b)=(1+o(1))\,
+     \frac{A_p(b)\mathcal C_p(r_p(b))}{1-\lambda_p(b)} e^{d\phi_p(b)}.
+\end{equation}
+\end{theorem}
+
+For a radial \(f\ge0\) put \(g(s)=e^{ds/p} f(e^s)\), identifying
+a radial function with its profile. Then
+\(\|f\|_p=s_{d-1}^{1/p}\|g\|_{L^p(\R)}\).
+For any fixed averaging configuration with evaluation radius
+\(v\), we can scale the entire configuration by \(e^s/v\).
+In the new variables its action is \(g\mapsto\int g(s+u)\dd\mu(u)\),
+where \(\mu\) is the law of the logarithmic radius ratio \(u\),
+weighted by \(e^{-du/p}\). In particular the norm of a single such
+configuration is its total mass. The upper bound is Minkowski's
+inequality. For the lower bound take \(g=\one_{[-n,n]}\), first
+restrict the integral to \(|u|\le L\), then let \(n\to\infty\)
+and \(L\to\infty\). This justifies the homogeneous tests below
+even though \(|x|^{-d/p}\) itself is outside \(L^p\).
+
+\subsection{The norm of a translated Gaussian with a quadratic penalty}
+
+For the standard normal density \(\gamma\) on \(\R\), put
+\[
+ T_r g(x)=\sup_{h\in\R}e^{-(1-r)h^2/(2r)}
+                       \int g(x+y)\gamma(y-h)\dd y,\qquad g\ge0,
+\]
+where only \(h=0\) is used for \(r=0\).
+
+\begin{lemma}\label{lem:heat}
+The \(L^p(\R)\) norm of \(T_r\) is \(\mathcal C_p(r)\).
+\end{lemma}
+
+\begin{proof}
+Let \(\gamma_s\) have variance \(s^2\), \(s\ge1\).
+Applying Hölder with respect to \(\gamma_s(y)\dd y\) and
+completing the square gives
+\begin{align}
+ \int g(x+y)\gamma(y-h)\dd y
+ &\le s^{1/p}\left(\frac{p-s^{-2}}{p-1}\right)^{-a/2}
+      e^{h^2/(2(ps^2-1))}\notag\\[-2pt]
+ &\hspace{12mm}\cdot\left(\int g(x+y)^p\gamma_s(y)\dd y\right)^{1/p}.
+ \label{eq:holderheat}
+\end{align}
+Take \(s^2=\max\{1,1/(p(1-r))\}\). The penalty cancels or
+dominates the exponential. Integrating gives the desired upper
+bound. At \(s=1\) the convolution for \(h=0\) has norm one.
+If \(s>1\), take \(g(x)=\exp(-(1-s^{-2})x^2/(2(p-1)))\) and
+\(h=-(1-s^{-2})x\). Then \(g(x+y)^{p-1}\) is proportional in
+\(y\) to \(\gamma(y-h)/\gamma_s(y)\). Both steps are equalities.
+\end{proof}
+
+\subsection{Spheres with the center away from the origin}
+
+For \(d\ge2\), consider the sphere configurations of Section 2 with
+\(b_0\ge 1/W>0\), so \(0<w\le W\). We allow all \(v>0\)
+with \(|v-b_0|\le b\), where \(0\le b\le B\). The kernel in
+logarithmic radius is the pushforward under \(z\mapsto u\) of
+\begin{equation}\label{eq:mu}
+ k_d(1-z^2)^{-3/2}\exp(dX(w,\eta,z))\dd z,\qquad
+ k_d=\frac{\Gamma(d/2)}{\sqrt\pi\,\Gamma((d-1)/2)}
+       \sim \sqrt{\frac{d}{2\pi}} .
+\end{equation}
+This follows from the coordinate density on \(S^{d-1}\).
+The restriction on \(b_0\) matters here. A sphere exactly centered
+at the origin samples a single value of a radial profile.
+There is also a restriction on the dimension. At \(b=w=\eta=1\)
+the sphere passes through the origin. In the angle \(\theta\)
+from the inward radius, the sampled radius divided by \(v\) is
+\(\sin(\theta/2)\). Near \(\theta=0\) the weighted angular mass is
+comparable to
+\(\int_0^\epsilon\theta^{d-2-d/p}\dd\theta\), which diverges for
+\(d/p\ge d-1\). Truncating the measure and testing on long intervals
+in logarithmic radius already gives infinite norm in this case.
+
+\begin{lemma}\label{lem:spheres}
+Let \(N=\lceil\max\{5/a,2p\}\rceil\) and suppose \(d\ge2N\).
+The supremum of these convolution operators has \(L^p(\R)\) norm
+at most \(C_{p,B,W}e^{d\phi_p(b)}\). Along every sequence with
+\(\sqrt d\,b\to\infty\), the sharper upper bound is
+\[
+       \big(A_p(b)\mathcal C_p(r_p(b))+o(1)\big)e^{d\phi_p(b)}.
+\]
+For the single configuration \(w=w_b,\ \eta=b\) the mass is
+\((A_p(b)+o(1))e^{d\phi_p(b)}\) uniformly for \(0<b\le B\).
+For this last assertion we enlarge \(W\), if needed, to include
+all the \(w_b\) in that range.
+\end{lemma}
+
+\begin{proof}
+In the proof divide the kernels by \(e^{d\phi_p(b)}\).
+As \(|\mathrm du/\mathrm dz|=w/Q\), their densities in \(u\)
+are bounded by
+\begin{equation}\label{eq:kernel}
+ C\frac{\sqrt d}{w}
+ e^{-cd[(z-z_b)^2+(w-w_b)^2+\ell]}e^{-2|u|}.
+\end{equation}
+Indeed, reserve \(N\) factors \(e^{X-\phi_p(b)}\) and apply
+\eqref{eq:gap} to the remaining \(d-N\ge d/2\) factors. We have
+\(X-\phi_p(b)\le C+(a/2)\log(1-z^2)-\ell/p\) and
+\(|u|\le C+\ell+\tfrac12|\log(1-z^2)|\) because
+\(1-z^2\le Q\le(1+W)^2\). Since \(Na/2\ge5/2\) and \(N/p\ge2\),
+the reserved factors absorb \((1-z^2)^{-3/2}e^{2|u|}\) with a
+constant depending only on \(p,B,W\).
+
+We first show that even with \(c\) halved in \eqref{eq:kernel}
+the supremum has bounded norm. Let \(\HH\) be the centered
+one-dimensional Hardy--Littlewood maximal operator, and put
+\[
+ u_b=\tfrac12\log Q(w_b,z_b)-\log(1+bw_b).
+\]
+We claim that the convolutions are bounded by
+\(C(\HH g(s)+\HH g(s+u_b))\). Fix \(z_1<z'<1\), with
+\(z_1=1/(2p-1)\) as above. On \(|z|>z'\) or \(\ell>1\)
+there is a factor \(e^{-c'd}\). If \(w\) is bounded away from
+zero, the density is therefore bounded by \(C e^{-2|u|}\).
+For sufficiently small \(w\), \(|u|\le Cw\) throughout, and
+the bound \(Cw^{-1}\one_{\{|u|\le Cw\}}\) suffices.
+
+On \(|z|\le z'\), \(\ell\le1\), let
+\[
+ \rho=|z-z_b|+|w-w_b|+\sqrt\ell .
+\]
+If \(w\ge w_b/2\), then
+\begin{equation}\label{eq:u}
+ |u-u_b|\le Cw\rho .
+\end{equation}
+In fact changing \(z\) to \(z_b\) costs at most \(Cw|z-z_b|\).
+At \(z_b,\eta=b\) the derivative in \(w\) vanishes at \(w_b\)
+by \eqref{eq:square}, so the next change costs
+\(C|w-w_b|^2\le Cw|w-w_b|\). Finally
+\(\ell\le 2e b w\) since \(1+\eta w\ge e^{-1}\), and
+\(b\le Cw_b\le C'w\). Thus \(\ell\le Cw\sqrt\ell\).
+If \(w<w_b/2\), we have instead \(|u|\le Cw\rho\).
+Indeed \(w+b+z_b\le C|w-w_b|\), while
+\(|\log Q|\le Cw(w+|z|)\) and
+\(|\log(1+\eta w)|\le Cbw\). These estimates reduce the
+density to a Gaussian majorant of width \(w/\sqrt d\) centered
+at \(u_b\) or at zero. Integration against \(g(s+u)\) proves
+the claim by the layer-cake representation.
+
+It follows also that the part where
+\[
+ d\big((z-z_b)^2+(w-w_b)^2+\ell\big)>L^2
+\]
+has maximal norm \(O(e^{-c'L^2})\). Fix \(L\) and consider
+the complementary region. Suppose \(\sqrt d\,b\to\infty\).
+Here \(w/w_b\to1\), uniformly for fixed \(L\).
+By Taylor expansion of \(u\) at \((w_b,b,z_b)\), using the
+vanishing \(w\)-derivative and the exact additive term \(\ell\),
+\[
+ y=\frac{\sqrt d\,Q(w_b,z_b)}{w_b}(u-u_b)
+      =-\sqrt d\,(z-z_b)+o(1),\qquad
+ \left|\frac{\mathrm dy}{\mathrm dz}\right|
+      =(1+o(1))\sqrt d .
+\]
+The remainder in \(u\) is \(O_L(d^{-1})\), which suffices
+because \(\sqrt d\,w_b\to\infty\).
+
+There is a small distinction between optimizing the mass and
+optimizing a pointwise density. In the preceding expansion \(y\)
+does not detect displacement of \(w\) to first order, but the
+exponent \(X\) has a mixed derivative in \(w,z\). We therefore
+retain the full quadratic form. Put \(\delta=\sqrt d\,(w-w_b)\)
+and let \(P_b\) be minus the Hessian in \((w,z)\) of
+\(X(w,b,z)\) at \((w_b,z_b)\). By \eqref{eq:gap} the matrices
+are uniformly positive definite, and on this region the normalized
+density in \(y\) is
+\begin{equation}\label{eq:gaussian}
+ \frac{(1-z_b^2)^{-3/2}}{\sqrt{2\pi}}
+ \exp\!\left(-\tfrac12 P_b[(\delta,-y)]-d\ell/p\right)+o(1).
+\end{equation}
+Here \(P_b[\xi]=\xi^{\mathsf T}P_b\xi\), and the error is uniform
+on a bounded \(y\)-interval depending only on \(L,p,B,W\).
+The entry
+\[
+ (P_b)_{22}=\frac{1+z_b^2}{(1-z_b^2)^2}
+              -\frac{2w_b^2}{p Q(w_b,z_b)^2}
+           =\frac{1-(2p-1)z_b^2}{(1-z_b^2)^2}
+\]
+follows from \(\partial_z X=0\). Thus at \(\delta=0,\ell=0\)
+integration gives the stated mass. This mass calculation for a
+single optimal configuration also follows directly from
+\eqref{eq:mu} in the variable \(\sqrt d(z-z_b)\) and requires
+no lower bound on \(\sqrt d\,b\).
+
+For the supremum we also need
+\[
+ (P_b)_{11}=\frac{1-z_b^2}{p Q(w_b,z_b)^2},\qquad
+ (P_b)_{12}=-\frac{1-w_b^2}{p Q(w_b,z_b)^2}.
+\]
+These follow by differentiation, using \(\partial_w X=0\)
+in the first identity. Substitution of
+\(w_b/Q(w_b,z_b)=pz_b/(1-z_b^2)\) gives
+\[
+ \frac{(P_b)_{12}^2}{(P_b)_{11}(P_b)_{22}}=r_p(b).
+\]
+Change variable to \(Y=\sqrt{(P_b)_{22}}\,y\). Completing the
+square in \eqref{eq:gaussian} gives the density
+\begin{equation}\label{eq:limkernel}
+ A_p(b)e^{-d\ell/p}
+ e^{-(1-r_p(b))(P_b)_{11}\delta^2/2}
+ \gamma\!\left(Y-\frac{(P_b)_{12}\delta}{\sqrt{(P_b)_{22}}}\right).
+\end{equation}
+The \(o(1)\) error is dominated by a common function of \(Y\) of
+integral \(o(1)\), for fixed \(L\). We may enlarge the Gaussian
+integral to the whole line and take the supremum over all real
+\(\delta\). Translation by \(u_b\) and the common change of length
+unit
+\[
+ \sigma_b=\frac{w_b}{\sqrt d\,Q(w_b,z_b)\sqrt{(P_b)_{22}}}
+\]
+preserve the operator norm. Lemma~\ref{lem:heat} now gives the
+upper bound, including the case \((P_b)_{12}=0\), when the best
+choice is \(\delta=0\). Letting \(L\to\infty\) completes the proof.
+\end{proof}
+
+\subsection{Integration over the radii of a ball}
+
+\begin{proof}[Proof of Theorem~\ref{th:radball}]
+It suffices to treat sufficiently large \(d\) depending on \(p\).
+In the finitely many smaller dimensions the norm is at least one
+by differentiation and at most \(C_{p,q}(1+B)^{d/q}\) for any
+fixed \(1<q<p\) by Proposition~\ref{prop:ball}. This proves the
+comparison there since \(1\le e^{d\phi_p(b)}\le(1+B)^{d/p}\).
+
+Continue to use \(v=|x|/t\), and let \(b_0\) be the distance of
+the center of the ball from the origin in units of \(t\). We
+have \(|v-b_0|\le b\). First take \(b_0<\varepsilon\) for a
+sufficiently small constant depending only on \(B,p\).
+The radius \(r\) sampled in these units has density at most
+\(dr^{d-1}\) on \(0<r\le1+\varepsilon\), by polar coordinates
+about the origin. In \(u=\log(r/v)\) the weighted kernel thus
+has density at most \(d(v^{1/p}r^a)^d\). By compactness,
+\[
+ (b+\varepsilon)^{1/p}(1+\varepsilon)^a
+    \le e^{\phi_p(b)-c}\quad(0\le b\le B)
+\]
+for some \(c>0\), since \(e^{\phi_p(b)}\ge(1+b^2)^{1/(2p)}\).
+Reserving a bounded number of factors and using
+\(v,r\le B+2\) bounds this kernel by
+\(C e^{d\phi_p(b)-c'd}e^{-|u|}\). Hence these centers make an
+exponentially small contribution after normalization.
+
+For \(b_0\ge\varepsilon\), decompose the ball into concentric
+spheres of radii \(0<R\le1\) with weight \(dR^{d-1}\dd R\).
+The contribution \(R<\varepsilon_0\) is bounded in operator norm
+by \(\varepsilon_0^d N_p(B_d,b/\varepsilon_0)\), exponentially
+small by the second assertion of Proposition~\ref{prop:ball} for
+fixed \(1<q<p\) and sufficiently small \(\varepsilon_0\).
+On the other radii apply Lemma~\ref{lem:spheres} with
+\(w=R/b_0\le1/\varepsilon\), aperture \(b/R\), and
+\(\eta=(v-b_0)/R\). By Lemma~\ref{lem:curvature},
+\begin{equation}\label{eq:radius}
+ 0\le \phi_p(b/R)-\phi_p(b)
+       \le -p^{-1}\log R\qquad(0<R\le1).
+\end{equation}
+Consequently the integral of the normalized bound is at most
+\(C d\int_0^1 R^{ad-1}\dd R=C/a\).
+
+For a matching lower bound when \(b>0\) choose \(b_0=1/w_b\),
+\(v=b_0+b\). On putting \(R=e^{-t/d}\), \(0\le t\le1\),
+the weight becomes \(e^{-t}\dd t\) with the orientation reversed.
+The sphere parameters are now \(w=Rw_b,\ \eta=b/R\).
+Their distance from the optimum at aperture \(b/R\) in the
+\(w\)-coordinate is \(O_{p,B}(1/d)\). In \eqref{eq:mu} restrict
+to \(|z-z_{b/R}|\le d^{-1/2}\). The first derivatives of \(X\)
+in \(w,z\) vanish at the optimum and the second derivatives are
+uniformly bounded in its neighborhood. The mass is at least
+\(c e^{d\phi_p(b/R)}\) on every one of these spheres. Testing this
+single ball configuration in logarithmic radius proves the lower
+bound. At \(b=0\) the differentiation theorem suffices.
+
+Suppose now \(\sqrt d\,b\to\infty\). For \(R=e^{-t/d}\) and
+bounded \(t\ge0\),
+\begin{equation}\label{eq:scale}
+ d(\phi_p(b/R)-\phi_p(b))=\lambda_p(b)t+o(1),
+\end{equation}
+uniformly on compact \(t\)-intervals. By \eqref{eq:radius} the
+integral including its weight is dominated by \(C e^{-at}\).
+Lemma~\ref{lem:spheres} and continuity of the factors in
+\eqref{eq:joint} give the upper asymptotic \eqref{eq:sharpball}
+after integration.
+
+For the lower asymptotic, pass to any subsequence along which
+\(b\to b_\infty\in[0,B]\). For each fixed real \(\delta\) choose
+the entire ball by
+\[
+  1/b_0=w_b+\delta/\sqrt d,\qquad v=b_0+b .
+\]
+These are admissible for large \(d\). Use the common output
+coordinate \(s=\sigma_b x-u_b\) and input \(g(s)=g_0(s/\sigma_b)\)
+with \(g_0\ge0\) continuous and compactly supported. On each
+sphere \(R=e^{-t/d}\) for fixed \(t\), the new displacement
+\(\sqrt d(R/b_0-w_{b/R})\) tends to \(\delta\). Moreover
+\(\ell=0,\ \sigma_{b/R}/\sigma_b\to1\) and
+\((u_{b/R}-u_b)/\sigma_b\to0\), by smoothness and
+\(\sqrt d\,w_b\to\infty\). Thus the very same integral in the
+variable \(Y\) from \eqref{eq:limkernel} applies to every fixed
+\(t\), with input \(g_0(x+Y)\) and limiting parameters evaluated
+at \(b_\infty\). More explicitly one may first restrict to bounded
+\(t,Y\), where the Taylor errors above are uniform, and then enlarge
+the ranges, using positivity. The factor from \eqref{eq:scale}
+integrates to \(1/(1-\lambda_p(b_\infty))\).
+
+Take a maximum over a finite set of \(\delta\)'s and use Fatou's
+lemma in \(x\). The factors \(\sigma_b^{1/p}\) cancel between
+input and output norms. Increasing the finite sets to a countable
+dense set gives the full supremum by continuity. By
+Lemma~\ref{lem:heat} and density in \(L^p\) this proves the
+matching lower asymptotic on the subsequence. Compactness gives
+the assertion for the original sequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gms}]
+The base follows from Proposition~\ref{prop:ball} and
+Theorem~\ref{th:radball}. For \(b=1\), \(w_1=1\),
+\(\lambda_p(1)=1/(2p)\), and \(r_p(1)=0\).
+Substitution in \eqref{eq:sharpball} gives the factor
+\(p'\sqrt{(1+a)/2}\). Equivalently the single configuration
+\(b_0=1,\ v=2\) already achieves this asymptotic, by the lower
+bound argument with \(\delta=0\). Its mass is
+\[
+ \frac{2^{d/p}}{|B(0,1)|}
+   \int_{|y-e_1|\le1}|y|^{-d/p}\dd y
+ =2^d p'\frac{s_{d-2}}{s_{d-1}}
+   \int_0^1 z^{ad}(1-z^2)^{(d-3)/2}\dd z,
+\]
+which is precisely \eqref{eq:old}.
+\end{proof}
+
+\section{Radial log-concave averages}
+
+Let \(K\in\K_d\) have radial profile \(k\). Besides the radius
+\(R\) of a sample from \(K\), we use the radius \(S\) in its
+mixture of uniform balls. In particular
+\begin{equation}\label{eq:mixture}
+ K=\int B_{d,S}\dd\nu(S),\qquad R\ \stackrel{\rm law}{=}\
+ S U^{1/d},
+\end{equation}
+where \(B_{d,S}\) is uniform on the ball of radius \(S\),
+\(S\) has law \(\nu\), and \(U\) is independent and uniform on
+\((0,1)\). Indeed \(k\) is nonincreasing and one can take
+\(\mathrm d\nu(s)=|B(0,1)|s^d(-\mathrm dk(s))\) in the
+Stieltjes sense. Tonelli's theorem gives the normalization.
+We always couple \(R,S\) as in \eqref{eq:mixture}.
+
+\begin{lemma}\label{lem:cross}
+Let \(W\) have the gamma density of shape \(d\) and rate
+\(\sqrt{d(d+1)}\), so \(\E W^2=1\).
+For every convex function \(F\) on \((0,\infty)\) with finite
+right side,
+\begin{equation}\label{eq:order}
+ \E F(R^2)\le \E F(W^2).
+\end{equation}
+In particular, uniformly in \(K\),
+\begin{align}
+ \E(R^2-1)^2+\E(S^2-1)^2&=O(1/d),\label{eq:var}\\
+ \E S^{-\theta d}\le\E R^{-\theta d}&\le C_\theta^d
+                         \qquad(0<\theta<1).\label{eq:negative}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The ratio of the density of \(R\) to that of \(W\) is
+proportional to \(k(r)e^{\sqrt{d(d+1)}r}\), a log-concave
+function. Thus the density difference has signs \(-,+,-\)
+in that order, allowing intervals of zeros. Unless the laws
+coincide, equality of the mass and second moment forces both
+changes of sign. Subtract from \(F\) the affine function joining
+its values at the squares of the two crossing radii. The remainder
+is nonpositive between these squares and nonnegative outside.
+Integration proves \eqref{eq:order}. The claim also follows for
+unbounded convex \(F\), since the integral after subtracting a
+supporting line is nonnegative and the positive tails are controlled
+by the comparison.
+
+Use \(\E W^4=(d+2)(d+3)/(d(d+1))\) and
+\(\E S^j=(1+j/d)\E R^j\) for \(j=2,4\) to get
+\eqref{eq:var}. For negative moments apply \eqref{eq:order}
+to \(F(u)=u^{-\theta d/2}\) and Stirling's formula to
+\((d(d+1))^{\theta d/2}\Gamma((1-\theta)d)/\Gamma(d)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:profile}]
+Fix \(q_0=(p+1)/2\). We first dispose of bounded dimensions.
+By \eqref{eq:mixture}, Proposition~\ref{prop:ball} and
+\eqref{eq:negative} at \(\theta=1/q_0\),
+\[
+ 1\le N_p^\rad(K,\alpha)\le N_p(K,\alpha)
+ \le C_p \E(1+1/S)^{d/q_0}
+ \le C_p \E(1+1/R)^{d/q_0}\le (C_p')^{d}.
+\]
+Here the lower bound follows by letting the scale tend to zero
+on continuous radial tests. The last expectation also dominates
+\(J_{d,p}\ge1\), since \(\phi_p(b)\le p^{-1}\log(1+b)\).
+Thus any finite set of dimensions depending only on \(p\) can
+be absorbed into the constants. We now take \(d\) sufficiently
+large depending on \(p\) and choose \(1/q_0<\theta<1\).
+Choose \(\varepsilon>0\) so small that
+\[
+ \E\big[(1+1/R)^{d/q_0}\one_{\{R<\varepsilon\}}\big]
+ \le (2^{1/q_0}\varepsilon^{\theta-1/q_0} C_\theta)^d\le2^{-d}.
+\]
+The same bound holds for \(S\). It controls the small-radius
+part of the mixture of balls by Proposition~\ref{prop:ball}.
+It also controls the corresponding part of \(J_{d,p}\) since
+\(\phi_p(b)\le p^{-1}\log(1+b)\).
+
+For \(S\ge\varepsilon\) use Proposition~\ref{prop:ball} and
+Theorem~\ref{th:radball} at aperture \(\alpha/S\le1/\varepsilon\).
+The supremum of the mixture is bounded by the mixture of suprema,
+and \(\phi_p(\alpha/S)\le\phi_p(\alpha/R)\).
+Minkowski's inequality gives the upper bounds in \eqref{eq:profile}.
+
+For the lower bound use the radius \(R\) itself. On
+\(I=[\varepsilon,2]\) its density tilted by
+\(\exp(d\phi_p(\alpha/r))\) is proportional to
+\[
+ \exp\{d(\log r+\phi_p(\alpha/r))-\log r\} k(r).
+\]
+This interval carries a fixed fraction of the total tilted mass.
+Indeed the lower tail was just controlled, and
+\(\Prob(R>2)\le1/4\) while the tilt decreases.
+By \eqref{eq:curvature} the logarithm of the tilted density on
+\(I\) has second derivative at most \(-c_p d\) in the sense of
+concavity, for all sufficiently large \(d\). Thus a fixed fraction
+of the mass on \(I\) lies within \(L_p/\sqrt d\) of a mode \(r_*\)
+on this interval. For clarity, if \(w\) is the tilted density and
+\(x\in I\), strong log-concavity and maximality at \(r_*\) give
+\[
+ w(x)\le w((x+r_*)/2)\exp(-c_pd|x-r_*|^2/4).
+\]
+Integration outside that neighborhood proves the assertion. We
+take the upper semicontinuous representative at endpoints.
+
+Suppose \(\alpha>0\) and choose one configuration. Evaluate at
+\(v e_1\) with shift \(-\alpha e_1\) and scale one, where
+\[
+ b_*=\alpha/r_*,\qquad v=\alpha+r_*/w_{b_*}.
+\]
+On the sampled sphere of radius \(r\) the angular exponent is
+\[
+ X\left(\frac{r}{v-\alpha},\frac{\alpha}{r},z\right).
+\]
+Its gap from \(\phi_p(\alpha/r)\) is nonnegative and vanishes
+at \(r=r_*,\ z=z_{b_*}\). Both first derivatives of the gap
+therefore vanish there. This statement holds also at an endpoint
+of \(I\), since the gap is defined for all positive \(r\).
+On a fixed neighborhood of these points the second derivatives
+are uniformly bounded. Indeed \(1/(v-\alpha)=w_{b_*}/r_*\)
+is bounded, the \(z_{b_*}\) stay in a compact subset of
+\((-1,1)\), and \(Q\ge1-z^2\). It follows that
+\[
+ X\left(\frac{r}{v-\alpha},\frac{\alpha}{r},z\right)
+ \ge \phi_p(\alpha/r)-C_p/d
+\]
+when \(|r-r_*|\le L_p/\sqrt d\) and \(|z-z_{b_*}|\le d^{-1/2}\).
+The formula for mass in \eqref{eq:mu}, followed by integration in
+\(r\), now gives at least \(c_p J_{d,p}(K,\alpha)\). The fixed
+configuration test at the start of Section~\ref{sec:radial}
+proves the lower bound. At \(\alpha=0\) it follows by taking
+averages at arbitrarily small scales. The assertions for the unit
+ball were proved in the two preceding sections.
+\end{proof}
+
+\subsection{The two extreme rates}
+
+\begin{proof}[Proof of Theorem~\ref{th:extreme}]
+The function \(u\mapsto\exp(d\phi_p(\alpha/\sqrt u))\) is
+convex. In \eqref{eq:phi} we can restrict the maximum to \(z\ge0\).
+For each such \(z\) the expression to maximize after exponentiation
+is a positive constant times
+\((1+2\alpha z u^{-1/2}+\alpha^2 u^{-1})^{d/(2p)}\).
+The sum inside the power is log-convex by Hölder's inequality.
+Jensen's inequality and \eqref{eq:order} therefore give
+\begin{equation}\label{eq:bounds}
+ e^{d\phi_p(\alpha)}\le J_{d,p}(K,\alpha)
+             \le \E e^{d\phi_p(\alpha/W)} .
+\end{equation}
+The normalized ball has norm \(N_p(B_d,\alpha/\sqrt{1+2/d})\)
+and likewise for radial inputs. Lemma~\ref{lem:curvature} shows
+that replacing this aperture by \(\alpha\) changes the predicted
+logarithm by \(O_p(1)\).
+
+For the radial exponential the upper bound in \eqref{eq:bounds}
+is attained. We show that it is comparable to
+\(\exp(d\psi_p(\alpha))\). We can restrict the integral to
+\([\varepsilon,2]\) as before, with \(\varepsilon<a/2\). There
+Stirling's formula bounds the density of \(W\) above and below by
+constant multiples of \(\sqrt d\,e^{d(\log r+1-r)}\).
+Write \(V(r)=\phi_p(\alpha/r)+\log r+1-r\). Then
+\[
+ r V'(r)=1-r-\lambda_p(\alpha/r).
+\]
+The unique maximum lies in \([a,1]\). Indeed its existence there
+follows from \(0\le\lambda_p<1/p\), and uniqueness follows from
+\eqref{eq:curvature}. On \([\varepsilon,2]\) we have
+\(-C_p\le V''\le-c_p<0\). Comparison with Gaussian integrals
+proves the desired estimate. For \(\alpha>0\), \(V'(1)<0\),
+so \(\psi_p(\alpha)>\phi_p(\alpha)\).
+
+Finally \(\lambda_p(b)=O_p(b^2)\) at zero, and hence the maximizer
+is \(1+O_p(\alpha^2)\). Thus
+\[
+ \psi_p(\alpha)=\phi_p(\alpha)+O_p(\alpha^4)
+      =\frac{\alpha^2}{2(p-1)}+O_p(\alpha^4).
+\]
+Together with \eqref{eq:profile} and
+\(\phi_p(\alpha)\ge (2p)^{-1}\log(1+\alpha^2)\), these estimates
+give all the claimed conclusions. In each fixed dimension the
+small-radius moment needed for finiteness follows directly from
+boundedness of the radial density and \(q_0>1\).
+\end{proof}
+
+\subsection{The leading factor for a general radial law}
+\label{sec:prefactor}
+
+For a ball the random radius differs from the outer radius by
+\(O_{\Prob}(1/d)\). For a general radial log-concave density the
+fluctuations can have size \(d^{-1/2}\), the very scale on which
+the maximizing configuration moves in \eqref{eq:gaussian}.
+The following formula retains these fluctuations. In particular it
+gives an explicit leading constant for the other extreme kernel,
+the radial exponential.
+
+Tilt the law of \(R\) by \(e^{d\phi_p(\alpha/R)}/J_{d,p}(K,\alpha)\)
+and let \(r_*\) be the mode on \(I=[\varepsilon,2]\) chosen in the
+proof of Theorem~\ref{th:profile}. Set
+\[
+ b=\alpha/r_*,\qquad
+ \rho=\text{law of }T=\sqrt d\,(R/r_*-1)
+                         \text{ under the tilted measure}.
+\]
+These laws are uniformly tight as \(d\to\infty\). In fact the
+tilted probability of \(R<\varepsilon\) is at most \(2^{-d}\),
+that of \(R>2\) is \(O(1/d)\) by \eqref{eq:var} and monotonicity
+of the tilt, and on \(I\) the midpoint argument above gives
+a Gaussian tail bound in \(T\).
+
+Use the quantities \(P_b,u_b,\sigma_b\) from the proof of
+Lemma~\ref{lem:spheres}, and define
+\begin{align*}
+ s_b&=\sqrt d\,\sigma_b
+   =\frac{w_b}{Q(w_b,z_b)\sqrt{(P_b)_{22}}},&
+ H_b^*&=\frac{(P_b)_{12}}{\sqrt{(P_b)_{22}}},&
+ k_b&=(P_b)_{11}-(H_b^*)^2,\\
+ \chi_b&=w_b+bw_b',&
+ j_b&=H_b^*\chi_b-bu_b'/s_b .
+\end{align*}
+Primes indicate differentiation in the aperture. The coefficients
+are continuous at zero since \(s_b\asymp_p b\) near zero and
+\(u_b'=O_p(b)\). In particular \(\chi_0=j_0=0\), and \(k_b\)
+is bounded below by a positive constant on each compact interval.
+For nonnegative functions on the line set
+\begin{equation}\label{eq:generalmodel}
+ \mathcal T_{b,\rho}g(x)=\sup_{\delta\in\R}
+   \iint e^{-k_b(\delta+\chi_b T)^2/2}
+       \gamma(Y-H_b^*\delta-j_bT)g(x+Y)\dd Y\dd\rho(T).
+\end{equation}
+
+\begin{theorem}\label{th:factor}
+For all \(K\in\K_d\), uniformly along sequences with
+\(0<\alpha\le1,\ \sqrt d\,\alpha\to\infty\),
+\begin{equation}\label{eq:factor}
+ N_p^\rad(K,\alpha)
+     =J_{d,p}(K,\alpha)\left(A_p(b)\|\mathcal T_{b,\rho}\|_{p\to p}
+                                                        +o(1)\right).
+\end{equation}
+If also \(\alpha\to0\), this reduces to
+\begin{equation}\label{eq:moderate}
+ N_p^\rad(K,\alpha)=(\mathcal C_p(1/p)+o(1))J_{d,p}(K,\alpha).
+\end{equation}
+In particular \(\mathcal C_p(1/p)=1\) for \(p\ge2\).
+\end{theorem}
+
+\begin{proof}
+We give the error estimates for the maximal operators themselves.
+Normalize by \(J=J_{d,p}(K,\alpha)\). We may discard centers at
+distance \(b_0<\epsilon_1\) from the origin in units of the scale,
+at a cost \(o(1)\) in this normalized norm. Indeed in the ball
+mixture \(S<\varepsilon\) contributes \(o(1)\) as before. For
+\(S\ge\varepsilon\) the relative distance is \(b_0/S\), and
+we choose \(\epsilon_1\) so small that the first estimate in
+the proof of Theorem~\ref{th:radball} applies with aperture
+\(\alpha/S\le1/\varepsilon\). Its bound is
+\(C e^{-cd}e^{d\phi_p(\alpha/S)}\), which integrates to
+at most \(C e^{-cd}J\). Decrease \(\epsilon_1\) further so that
+\(r_*/w_b\ge2\epsilon_1\) for all the parameters used here.
+
+We may also restrict the sampled radii \(R\) to \(I\).
+For \(R>2\) the dominating part of the ball mixture has \(S>2\).
+Its normalized cost is \(O(\Prob(S>2))=O(1/d)\) by
+Theorem~\ref{th:radball}, \eqref{eq:var}, and
+\(e^{d\phi_p(\alpha/S)}\le e^{d\phi_p(\alpha)}\le J\).
+For \(R<\varepsilon\), besides \(S<\varepsilon\) we have a
+multiple of a ball of radius \(\varepsilon\), of total mass
+at most \(\Prob(R<\varepsilon)\). The same small-radius estimate
+as in Theorem~\ref{th:profile} applies to its norm, since
+\[
+ (1+1/\varepsilon)^{d/q_0}\Prob(R<\varepsilon)
+ \le \E[(1+1/R)^{d/q_0}\one_{\{R<\varepsilon\}}].
+\]
+For the remaining spheres, \(w=R/b_0\le2/\epsilon_1\). By
+Lemma~\ref{lem:spheres} their cost for \(|T|>L\) is at most
+\(C_p\rho\{|T|>L\}\). Thus it suffices to analyze \(|T|\le L\)
+for fixed \(L\).
+
+For a given configuration set
+\[
+ \delta=\sqrt d\,(r_*/b_0-w_b),\qquad
+ \ell=\log\frac{b_0+\alpha}{v}\ge0.
+\]
+The latter parameter is exactly the \(\ell\) of \eqref{eq:gap}
+on every sampled sphere. Write \(\beta=\alpha/R\). On
+\(|T|\le L\) we have
+\[
+ \sqrt d\,(w-w_\beta)=(1+T/\sqrt d)\delta+\chi_b T+O_{p,L}(d^{-1/2}).
+\]
+Consequently the part with \(|\delta|>M\) or \(d\ell>M^2\)
+has maximal norm tending to zero as \(M\to\infty\) for fixed \(L\),
+uniformly for large \(d\). This follows from the tail estimate
+after \eqref{eq:u}, applied on each sphere before integration.
+For the retained configurations use a common length unit
+\(\sigma_b\) and translation \(u_b\) in logarithmic radius.
+For \(|T|\le L,\ |\delta|\le M\) we have
+\begin{align*}
+ \sqrt d\,(w-w_\beta)&=\delta+\chi_bT+o(1),\\
+ \sigma_\beta/\sigma_b&=1+o(1),&
+ (u_\beta-u_b)/\sigma_b&=-b u_b' T/s_b+o(1).
+\end{align*}
+The errors are uniform, also when \(b\to0\), by smoothness,
+\(s_b\asymp_p b\) near zero and \(\sqrt d\,b\to\infty\).
+
+In the common coordinate \(Y=(u-u_b)/\sigma_b\), formula
+\eqref{eq:limkernel} at aperture \(\beta\) therefore gives the
+density, after division by \(e^{d\phi_p(\beta)}\),
+\[
+ A_p(b)e^{-d\ell/p} e^{-k_b(\delta+\chi_b T)^2/2}
+           \gamma(Y-H_b^*\delta-j_bT)+o(1).
+\]
+On every fixed bounded \(Y\)-interval this expansion is uniform.
+Indeed the inverse of \(z\mapsto u\) there has
+\(z=z_\beta+O_{p,L,M,Y}(d^{-1/2})\) by the same derivative
+estimate as in \eqref{eq:gaussian}, with \(\sqrt d\,w_\beta\to\infty\).
+The bounded-interval error is dominated by a common convolution
+kernel of vanishing \(L^1\) norm. The omitted \(Y\)-tails have
+arbitrarily small maximal norm as the interval increases, by
+\eqref{eq:kernel} and \eqref{eq:u}, since \(w/w_\beta\to1\)
+and the two coordinate systems differ by bounded translations
+and bounded dilations. The normalization and integration now use
+exactly the tilted law \(\rho\).
+
+For each bounded \(\delta\), choosing \(v=b_0+\alpha\) realizes
+\(\ell=0\), which maximizes the limiting density. This choice
+is admissible for large \(d\), since \(w_b\sqrt d\to\infty\)
+and \(r_*/w_b\ge2\epsilon_1\). Hence the upper and lower estimates
+agree on the retained parameter sets. Removing the truncations
+in the model is justified as follows. For fixed \(T\), changing
+\(\delta\) to \(\delta+\chi_b T\) leaves a fixed translation in
+\(Y\). Lemma~\ref{lem:heat} bounds the maximal norm by
+\(\mathcal C_p(r_p(b))\), since \((H_b^*)^2/(k_b+(H_b^*)^2)=r_p(b)\).
+For bounded \(T\) the large \(|\delta|\) part decays exponentially
+in \(M^2\), by retaining half of the quadratic penalty and applying
+the same lemma. Minkowski and tightness handle the remaining
+\(T\)-tail. This proves \eqref{eq:factor}.
+
+The norm of \(\mathcal T_{b,\rho}\) is continuous under convergence
+of \(b\) and weak convergence of the probability law \(\rho\).
+In fact after the preceding truncations, using continuous cutoffs
+in \(T\), the densities converge uniformly for bounded \(\delta,Y\)
+by compactness of the family of integrands as functions of \(T\).
+The common \(L^1\) error bound and the tail estimates give the
+claim. If \(\alpha\to0\), apply this observation on weakly
+convergent subsequences. Since \(A_p(0)=1,\ \chi_0=j_0=0\)
+and \(r_p(0)=1/p\), Lemma~\ref{lem:heat} gives
+\eqref{eq:moderate}.
+\end{proof}
+
+\begin{corollary}\label{cor:exp}
+For the normalized radial exponential \(K\), let \(r_\alpha\)
+maximize \(V\) in the proof of Theorem~\ref{th:extreme}. Put
+\[
+ \beta=\alpha/r_\alpha,\qquad
+ \tau=(-r_\alpha^2 V''(r_\alpha))^{-1/2},\qquad
+ D_0=1+k_\beta\chi_\beta^2\tau^2 .
+\]
+Define
+\[
+ h=H_\beta^*-j_\beta k_\beta\chi_\beta\tau^2/D_0,\qquad
+ s^2=1+j_\beta^2\tau^2/D_0,\qquad
+ r=\frac{h^2}{h^2+k_\beta s^2/D_0}.
+\]
+Then for \(0<\alpha\le1,\ \sqrt d\,\alpha\to\infty\),
+\[
+ N_p^\rad(K,\alpha)
+ =(1+o(1))\,e^{d\psi_p(\alpha)}
+       e^{(1-r_\alpha)/2}\tau
+       \frac{A_p(\beta)}{\sqrt{D_0}} \mathcal C_p(r).
+\]
+\end{corollary}
+\begin{proof}
+Stirling's formula gives the tilted, unnormalized density on \(I\)
+as
+\[
+ (1+O_p(d^{-1}))\sqrt{\frac{d}{2\pi}}\,
+                    \frac{e^{(1-x)/2}}x e^{d V(x)} .
+\]
+Its mode is \(r_*=r_\alpha+O_p(1/d)\), since the exact logarithmic
+derivative there is \(dV'(x)+O_p(1)\) and \(V''\le-c_p\).
+Putting \(x=r_\alpha(1+y/\sqrt d)\), Taylor expansion with the
+uniform Gaussian bound from that curvature estimate yields
+\[
+ J=(1+o(1))e^{d\psi_p(\alpha)}e^{(1-r_\alpha)/2}\tau .
+\]
+The tilted variable \(T\) has asymptotically the centered normal
+law of variance \(\tau^2\), in the sense of weak convergence on
+subsequences where \(\alpha\) converges. Tails outside \(I\)
+are negligible as above. With this normal law, completing the
+square in \(T\) in \eqref{eq:generalmodel} yields
+\(D_0^{-1/2}e^{-k_\beta\delta^2/(2D_0)}\gamma_s(Y-h\delta)\).
+Rescaling by \(s\), Lemma~\ref{lem:heat} gives the stated factor,
+also when \(h=0\). The continuity established in the preceding
+proof permits the replacement of \(b\) by \(\beta\) and of
+\(\rho\) by this normal law.
+\end{proof}
+
+\section{A uniform comparison at the critical aperture}\label{sec:transfer}
+
+We work at displacement \(h/\sqrt d\) with \(|h|\le C\).
+The common approximation to all the averages will be
+\[
+ P_{t,h}f(x)=
+ \int_{S^{d-1}}e^{\sqrt d\,h\cdot\theta-|h|^2/2}
+                    f(x+t\theta)\dd\sigma_d(\theta).
+\]
+The weight is the angular effect of translating a very thin
+spherical shell. We first justify replacing the radius within a
+shell by a fixed radius even when the angular weight is selected
+after seeing \(x\).
+
+\subsection{A maximal estimate for low angular degrees}
+
+Write \(F_t(x,\theta)=f(x+t\theta)\) and let \(\Pi_n\) be
+orthogonal projection in \(L^2(\sigma_d)\) onto restrictions of
+polynomials in \(\theta\) of total degree at most \(n\).
+
+\begin{lemma}\label{lem:projection}
+For fixed \(n\) there is a constant \(C_n\), independent of all
+sufficiently large dimensions, such that for every \(s>0\),
+\begin{equation}\label{eq:projection}
+ \left\|\sup_{t>0}\|\Pi_n(F_{st}-F_t)(x,\cdot)\|_{L^2(\sigma_d)}
+         \right\|_{L^2_x}
+      \le C_n|\log s|\,\|f\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use \(D_t=t\partial_t\), initially on Schwartz functions.
+For \(j=1,2\) we claim
+\begin{equation}\label{eq:squarefun}
+ \int_0^\infty\!\int_{\R^d}
+   \|D_t^j\Pi_n F_t(x,\cdot)\|_2^2\dd x\,\frac{\mathrm dt}{t}
+ \le C_n\|f\|_2^2 .
+\end{equation}
+After Fourier transformation in \(x\) and rotation of a nonzero
+frequency \(\xi\), the angular factor is
+\(\Pi_n e^{i\rho Z}\) with \(Z=\sqrt d\,\theta_1\) and
+\(\rho=t|\xi|/\sqrt d\), using the Fourier phase with no \(2\pi\).
+This projection is a polynomial in \(Z\) of degree at most \(n\).
+Indeed, averaging any polynomial over rotations fixing \(e_1\)
+replaces monomials in the other coordinates by zero or a multiple
+of a power of \(1-\theta_1^2\). Thus, for this multiplier, the
+high-dimensional projection is just the univariate orthogonal
+projection for the density
+\[
+ q_d(z)=\frac{k_d}{\sqrt d}
+       (1-z^2/d)_+^{(d-3)/2}.
+\]
+It is bounded by \(C e^{-z^2/4}\) for \(d\ge6\), and tends to
+the standard normal density. Its moment matrix through degree
+\(n\) converges to a positive definite matrix. The squared norm
+of either differentiated projection is therefore at most
+\(C_n\) times the sum of the squared moduli of
+\[
+ (\rho\partial_\rho)^j
+   \int_{\R}z^k e^{i\rho z} q_d(z)\dd z,\qquad 0\le k\le n.
+\]
+Each is \(O_n(\rho)\) at zero and \(O_n(\rho^{-2})\) for
+\(\rho\ge1\). For the latter bound, expand the derivatives and
+integrate by parts four times. The first four derivatives of
+\(z^m q_d(z)\), \(m\le n+2\), have uniformly bounded \(L^1\)
+norms for large \(d\). Indeed they are bounded by a fixed
+polynomial in \(|z|\) times
+\((1-z^2/d)_+^{(d-3)/2-4}\), and boundary terms vanish.
+Plancherel and integration in \(\mathrm d\rho/\rho\) yield
+\eqref{eq:squarefun}.
+
+For a Hilbert-valued function \(U\) of \(v=\log t\) the
+one-dimensional Sobolev estimate bounds \(\sup_v\|U(v)\|^2\)
+by \(\int(\|U\|^2+\|U'\|^2)\dd v\). Apply it to
+\(D_t\Pi_nF_t\), use \eqref{eq:squarefun}, and integrate this
+derivative over a log-scale interval of length \(|\log s|\).
+\end{proof}
+
+We use the dimension-free spherical maximal estimate
+\begin{equation}\label{eq:stein}
+ \left\|\sup_{t>0}\int|f(x+t\theta)|\dd\sigma_d(\theta)
+                       \right\|_r\le C_r\|f\|_r
+ \qquad(r>1,\ d\ge d_0(r)).
+\end{equation}
+It follows from Stein's spherical maximal theorem and rotations
+\cite{Stein,DGM}. Indeed, fix a dimension \(k\ge3\) with
+\(r>k/(k-1)\), average over rotated \(k\)-dimensional subspaces,
+move the supremum inside the rotation integral, and use Fubini
+on the parallel translates of each subspace.
+
+\begin{lemma}\label{lem:angular}
+Let \(\mathcal W_d\) consist of all cap indicators on
+\(S^{d-1}\) and all weights
+\(W_h(\theta)=e^{\sqrt d\,h\cdot\theta-|h|^2/2}\), \(|h|\le C\).
+For each \(\epsilon>0\) and all sufficiently large \(d\),
+\[
+ \left\|\sup_{t>0,\ W\in\mathcal W_d}
+   \left|\int W(\theta)(F_{st}-F_t)(x,\theta)\dd\sigma_d\right|
+                                            \right\|_2
+   \le \big(C'\epsilon+C_{\epsilon,C}|\log s|\big)\|f\|_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Up to rotation these are functions of \(Z\) in the families
+\(\one_{\{Z\ge l\}}\), \(-\infty\le l\le\infty\), and
+\(e^{bZ-b^2/2}\), \(0\le b\le C\). They form a compact subset of
+\(L^4(e^{-z^2/4}\dd z)\) by dominated convergence. Polynomials
+are dense in this space. For example, if a dual function
+annihilates them, the associated finite measure has exponential
+moments of every order by Hölder. Its entire Laplace transform
+has all derivatives zero at zero, so Fourier uniqueness gives
+the assertion. A finite collection of polynomials consequently
+approximates the whole set to accuracy \(\epsilon\) in
+\(L^4(q_d\dd z)\), uniformly for large \(d\), by the bound for
+\(q_d\). The degrees and \(L^2\) norms are bounded in terms of
+\(\epsilon,C\).
+For the polynomial parts use \eqref{eq:projection} and
+Cauchy--Schwarz. The error is at most
+\(2\epsilon(\sup_t\int|F_t|^{4/3}\dd\sigma_d)^{3/4}\).
+Its \(L^2\) norm is controlled by \eqref{eq:stein} at \(r=3/2\).
+\end{proof}
+
+\subsection{Translation of the unit ball}
+
+We prove that
+\begin{equation}\label{eq:unittransfer}
+ \left\|\sup_{t>0,\ |h|\le C}
+        |A^{B_d}_{t,h/\sqrt d}-P_{t,h}|\right\|_{p\to p}=o(1).
+\end{equation}
+In polar coordinates put the radial variable equal to \(e^{v/d}\).
+For large \(d\) the translated ball still contains the origin.
+Its average is
+\begin{equation}\label{eq:vcap}
+ \int_{\R} e^v\int I_{v,h}(\theta) F_{te^{v/d}}(x,\theta)
+                                    \dd\sigma_d(\theta)\dd v ,
+ \qquad
+ I_{v,h}=\one_{\{|e^{v/d}\theta-h/\sqrt d|\le1\}} .
+\end{equation}
+Each \(I_{v,h}\) is a cap, possibly empty or full. For \(v>0\)
+and \(h\ne0\) the defining inequality implies
+\[
+ \sqrt d\,\frac{h}{|h|}\cdot\theta
+   \ge\frac{d\sinh(v/d)}{|h|}
+                +\frac{|h|}{2e^{v/d}}\ge v/C
+\]
+when \(C>0\). Hence \(\|I_{v,h}\|_4\le C_1 e^{-c_C v^2}\)
+for \(v>0\) by the bound for \(q_d\). For \(h=0\) the cap is
+empty there. For negative \(v\) the weight \(e^v\) is integrable.
+
+We may thus replace \(F_{te^{v/d}}\) in \eqref{eq:vcap} by \(F_t\)
+at a cost \(o(1)\) in maximal \(L^2\) norm. In detail, outside
+\([-L,L]\) the cost tends to zero uniformly as \(L\to\infty\)
+by Hölder with exponents \(4,4/3\) and \eqref{eq:stein}.
+On this interval apply Lemma~\ref{lem:angular} with
+\(|\log s|\le L/d\), first taking \(d\to\infty\) and then
+\(\epsilon\to0\).
+
+After the replacement the angular weight is
+\[
+ \int e^v I_{v,h}(\theta)\dd v
+   =\left(\frac{bZ}{d}
+        +\sqrt{1-\frac{b^2}{d}+\frac{b^2Z^2}{d^2}}\right)^d,
+ \qquad b=|h|,\quad Z=\sqrt d\,\frac{h}{|h|}\cdot\theta .
+\]
+For \(h=0\) use weight \(1\). For bounded \(Z\) the expression
+converges uniformly over \(0\le b\le C\) to \(e^{bZ-b^2/2}\).
+The square root is at most one, so the weights are bounded by
+\(e^{C|Z|}\). The domination of \(q_d\) therefore gives uniform
+\(L^4(\sigma_d)\) convergence of the difference to zero.
+Hölder and \eqref{eq:stein} finish the \(L^2\) proof.
+
+For each fixed \(r>1\) both maximal families have uniformly
+bounded \(L^r\) norms. For balls this follows from
+Proposition~\ref{prop:ball} and the quadratic expansion at zero.
+For \(P\), use Hölder on the sphere with exponent \(1<q<r\)
+on \(f\), the uniform exponential moments of \(q_d\), and
+\eqref{eq:stein} on \(L^{r/q}\). Interpolating the sublinear
+difference maximal operator proves \eqref{eq:unittransfer} for
+all \(p\) in the stated range.
+
+\subsection{Uniformity over the kernel and the limiting norm}
+
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+In addition to \eqref{eq:unittransfer} we need
+\begin{equation}\label{eq:equicont}
+ \lim_{\delta\downarrow0}\limsup_{d\to\infty}
+ \sup_{|s-1|\le\delta}
+ \left\|\sup_{t>0,\,|h|\le C}
+       |P_{st,h/s}-P_{t,h}|\right\|_{p\to p}=0.
+\end{equation}
+At \(p=2\) the scale change with the weight fixed follows from
+Lemma~\ref{lem:angular}. The change of the exponential weight
+has \(L^4(\sigma_d)\) norm at most \(C_C|s-1|\) for
+\(1/2\le s\le2\), by differentiation in its scalar parameter
+and the same exponential moment bound. Interpolation gives
+\eqref{eq:equicont}.
+
+In the mixture \eqref{eq:mixture} each translated ball average
+is \(A^{B_d}_{tS,h/(S\sqrt d)}\). For \(S\ge\varepsilon\) use
+\eqref{eq:unittransfer} at bound \(C/\varepsilon\), then
+\eqref{eq:equicont} on \(|S-1|\le\delta\). The remaining part
+with \(S\ge\varepsilon,\ |S-1|>\delta\) has mass \(O_\delta(1/d)\)
+by \eqref{eq:var} and uniformly bounded maximal norm per ball.
+On \(S<\varepsilon\) the contribution tends to zero by the
+small-radius estimate in the proof of Theorem~\ref{th:profile},
+using \(C/\sqrt d\le1\). Minkowski's inequality proves the
+approximation by \(P_{t,h}\) uniformly for all \(K\in\K_d\).
+This includes \(G_d\), proving \eqref{eq:transfer} and its
+unit-ball version by subtraction.
+
+After the change \(t=\sqrt d\,s\), the Gaussian operator in
+the theorem is the supremum of averages with covariance \(s^2 I_d\)
+and centers in \(B(x,cs)\). Its norm is nondecreasing in \(d\).
+Indeed one may restrict to displacements in the first \(d\)
+coordinates in dimension \(d+1\), test on
+\(f\otimes\one_{[-L,L]}\) and restrict the scales to \(s\le T\).
+On \([-L+\sqrt L,L-\sqrt L]\) the last Gaussian average is at
+least \(\Prob(|Z|\le\sqrt L/T)\) for a standard normal \(Z\).
+Let \(L\to\infty\) and then \(T\to\infty\).
+Hölder against the centered Gaussian gives, for \(1<q<p\),
+\[
+ \M_{G_d,c/\sqrt d} f\le
+ e^{c^2/(2(q-1))}\big(\M_{G_d,0}(|f|^q)\big)^{1/q}.
+\]
+The centered heat norm on \(L^{p/q}\) is \(p/(p-q)\)
+\cite{CHMNW}. This proves the upper bound in \eqref{eq:lambda}
+and the existence of the limit. On bounded intervals of \(c\)
+the Gaussian norms are equi-Lipschitz. In fact the density
+ratio \(e^{bZ-b^2/2}\) changes by at most \(C_{q,C}|b-b'|\)
+in \(L^{q'}\) for displacements on the same ray of lengths
+\(b,b'\le C\) in units of \(s\). Contracting each displacement
+to the smaller allowed ball and applying the same Hölder estimate
+proves the assertion. This also proves continuity and convergence
+for varying \(\sqrt d\,\alpha_d\to c\).
+
+The lower bound \(p'\) follows from the centered norm. For \(c>0\)
+use the unit ball with \(b=c/\sqrt d\) and evaluate the homogeneous
+test at \(v e_1\), \(v=a/b\), with shift \(-b e_1\). If \(Y\)
+is uniform in the unit ball, then \(|Y|^2\to1\) in probability
+and \(\sqrt d\,Y_1\) converges in law to a standard normal \(Z\).
+Expansion of the logarithm gives
+\[
+ \frac d p\log\frac{v}{|(v-b)e_1+Y|}
+ \ \longrightarrow\
+ \frac{c^2}{pa}-\frac{c^2}{2pa^2}-\frac{c Z}{pa}
+ \quad\text{in law}.
+\]
+Indeed the squared denominator divided by \(v^2\) differs from
+one by \(O_{\Prob}(1/d)\). Taking bounded truncations of the
+exponential and then removing the truncation gives a lower limit
+for the mass of at least \(e^{c^2/(2(p-1))}\). The fixed
+configuration test and \eqref{eq:unittransfer} transfer this
+lower bound to \(\Lambda_p(c)\).
+\end{proof}
+
+\subsection{A one-dimensional limit on radial functions}
+\label{sec:oneline}
+
+In logarithmic radius the critical scale has a limiting description
+on the line. For \(c\ge0\) put
+\begin{equation}\label{eq:criticalmodel}
+ \mathcal R_{p,c}g(x)=
+ \sup_{t>0,\ |h|\le c}
+ \int_{\R}g(x+ty)e^{-ty/p}\gamma(y-t/2+h)\dd y,\qquad g\ge0.
+\end{equation}
+Here \(t/2\) comes from the increase of squared radius when
+a vector of length \(t\) is added in an almost orthogonal direction.
+
+\begin{theorem}\label{th:criticalrad}
+If \(\sqrt d\,\alpha_d\to c<\infty\), then uniformly in
+\(K\in\K_d\), and also for \(B_d\),
+\[
+ N_p^\rad(K,\alpha_d)\longrightarrow
+        \Lambda_p^\rad(c):=\|\mathcal R_{p,c}\|_{p\to p}.
+\]
+The function \(\Lambda_p^\rad\) is locally Lipschitz and
+\begin{align*}
+ \Lambda_p^\rad(0)&=p',\\
+ \max\{p',e^{c^2/(2(p-1))}\}
+       &\le\Lambda_p^\rad(c)\le\Lambda_p(c),\\
+ \Lambda_p^\rad(c)&\sim \mathcal C_p(1/p)e^{c^2/(2(p-1))}
+                                      \qquad(c\to\infty).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Completing the square in \eqref{eq:criticalmodel} gives a Gaussian
+density of mean \(t(1/2-1/p)-h\) and variance one, multiplied by
+\(\exp(ht/p-at^2/(2p))\). For bounded \(h\), both this kernel and
+its \(h\)-derivative are bounded by \(C e^{-\epsilon(t^2+y^2)}\)
+for some \(\epsilon>0\), since the quadratic form in \(t,y\)
+is positive definite. Hence \(\HH\) controls the supremum
+uniformly for bounded \(c\), also with the derivative in place
+of the kernel. This proves local Lipschitz continuity.
+
+By Theorem~\ref{th:transfer} and the Lipschitz estimate for
+Gaussian displacements in its proof, it suffices to consider the
+unit ball and aperture \(c/\sqrt d\). Use \(x=d s\) in the
+logarithmic radius of Section~\ref{sec:radial}. First consider
+a sphere as in Lemma~\ref{lem:spheres}, with
+\[
+ w=t/\sqrt d,\quad \eta=h/\sqrt d,\qquad Z=\sqrt d\,z,\quad
+ y=d u/t .
+\]
+For each \(A,C<\infty\), uniformly over \(0<t\le A,\ |h|\le C\),
+the weighted density in \(y\) tends to
+\(e^{-ty/p}\gamma(y-t/2+h)\) on bounded intervals. Indeed
+\[
+ Z=\frac{d}{2t}\left[1+\frac{t^2}{d}
+                  -(1+ht/d)^2 e^{2ty/d}\right]
+       =t/2-h-y+O_{A,C,y}(d^{-1}),\qquad
+ |\mathrm dZ/\mathrm dy|=Q(w,z).
+\]
+Thus the density is \(e^{-ty/p}q_d(Z)Q(w,z)\) on its support.
+These formulas are uniform down to \(t=0\) by Taylor expansion
+before division by \(t\). On the entire support \(Q\) is bounded
+away from zero and infinity for large \(d\), and
+\(|y|\le C_{A,C}(1+|Z|)\) by the formula for \(u\).
+The bound for \(q_d\) gives a common \(C'e^{-\epsilon y^2}\)
+majorant. In particular the density error is bounded by
+\(o(1)e^{-\epsilon' y^2}\) for a smaller \(\epsilon'>0\), uniformly
+in \(t,h\). Against \(g(x+ty)\) this costs \(o(1)\HH g(x)\).
+For bounded \(w\) and \(t>A\) the tail estimate after \eqref{eq:u}
+at aperture \(C/\sqrt d\) gives an arbitrarily small maximal
+norm as \(A\to\infty\), since \(\sqrt d\,w_{C/\sqrt d}=O_{p,C}(1)\)
+and \(e^{d\phi_p(C/\sqrt d)}=O_{p,C}(1)\).
+
+For the unit ball discard centers \(b_0<\varepsilon\) and sampled
+radii \(R<\varepsilon_0\) as in Theorem~\ref{th:radball}. On each
+remaining sphere \(w=R/b_0\le1/\varepsilon\) and
+\(|h|\le c/R\le c/\varepsilon_0\). Its supremum has norm at most
+\(\Lambda_p^\rad(c/R)+o(1)\), uniformly in \(R\), by the preceding
+bounds. The probability measure \(dR^{d-1}\dd R\) concentrates at
+one, giving the upper limit by continuity.
+
+For the reverse inequality fix \(t>0,\ |h|\le c\) and take
+\(b_0=\sqrt d/t,\ v=b_0+h/\sqrt d\) for the ball. On
+\(1-d^{-1/2}\le R\le1\) the sphere parameters in the scaled
+variables are \(Rt,h/R\), which tend uniformly to \(t,h\).
+These radii have mass tending to one. Thus for every nonnegative
+continuous compactly supported \(g\), the lower limit of the
+transformed averages dominates its integral in
+\eqref{eq:criticalmodel} for this \(t,h\). Taking finite maxima,
+applying Fatou and then increasing to a countable dense family
+gives the desired lower bound by density. The common change
+\(x=ds\) cancels in the norm ratio.
+
+Corollary~\ref{cor:rad} gives the value at zero. The mass for
+\(h=c,\ t=c/a\) gives the exponential lower bound when \(c>0\).
+Finally take any \(c_j\to\infty\), choosing \(d_j\to\infty\)
+so large that \(c_j^4/d_j\to0\) and the unit ball radial norm at
+\(c_j/\sqrt{d_j}\) is within \(1/j\) of \(\Lambda_p^\rad(c_j)\).
+The expansion of \(\phi_p\) at zero and \eqref{eq:sharpball} then
+give the last assertion.
+\end{proof}
+
+\section{Centered averages on radial functions}\label{sec:shell}
+
+The three test families in \cite[Section 7]{CW} were a power,
+a ball indicator and a Gaussian. A different radial test retains
+fine one-dimensional oscillations as the dimension increases.
+We place these oscillations on an annulus whose radius is taken
+to infinity in each fixed dimension.
+
+\begin{lemma}\label{lem:line}
+For every probability density \(k\in L^1(\R)\), the supremum over
+dilates of its convolution averages has norm at least \(p'\) on
+\(L^p(\R)\).
+\end{lemma}
+
+\begin{proof}
+We give the short periodic construction, in the spirit of the
+separated scales in \cite{Madrid,CHMNW}. Work first on the
+circle of length one with periodic inputs and use the same
+averages \(\int f(x+ty)k(y)\dd y\). Fix a rational \(0<\delta<1\) and put
+\[
+ E=[0,\delta),\quad A=(1-\delta)^{-1/p},\qquad
+ b=\frac{1-(1-\delta)A}{\delta}.
+\]
+Start with \(f_0=1\) and, at each step, take
+\[
+ f_{j+1}(x)=b\one_E(x)+A\one_{E^c}(x) f_j(Lx)
+\]
+with an integer \(L\) tending to infinity through multiples of
+the denominator of a rational \(\delta\).
+The functions have mean one and
+\(\int f_j^p=1+j\delta b^p\).
+We claim that the supremum of the \(p\)-th moments of a maximum
+over finitely many scales, with the choices of dilations in the
+first \(j\) steps allowed to vary, is at least \(1+j\delta\).
+
+Inductively fix the preceding function and a finite family of
+scales approaching this bound. On \(E^c\) use the same scales
+divided by \(L\). For the kernel truncated to \(|y|\le H\)
+these averages agree with \(A\) times the preceding truncated
+averages at \(Lx\) away from strips of width \(O(H/L)\) at the
+two endpoints, with a constant depending on the scales. The
+discarded tail is uniformly small for large \(H\), since the
+functions are bounded by \(A^{j+1}\). Integration on \(E^c\)
+therefore recovers the preceding moment as \(L\to\infty\) and
+then \(H\to\infty\), using \((1-\delta)A^p=1\). On \(E\)
+one extra large scale gives averages arbitrarily close to one.
+For any fixed bounded periodic function this convergence to its
+mean is uniform in \(x\), first for interval kernels by counting
+periods and then for \(k\) by \(L^1\) approximation. This proves
+the claim.
+
+Each finite-scale bound passes to the line by cutting the
+periodic function to a long interval. For a truncated kernel
+the error is confined to two boundary strips of bounded width,
+and the same tail estimate removes the truncation. Continuous
+compactly supported tests suffice by \(L^p\) approximation for
+the finite family. The norm is therefore at least
+\(((1+j\delta)/(1+j\delta b^p))^{1/p}\). Let \(j\to\infty\)
+and then rational \(\delta\downarrow0\), so \(b\to1/p'\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rad}]
+Let \(K\) be rotation invariant in dimension \(d\ge2\) with
+\(K(\{0\})=0\). Its first marginal has an integrable density
+by decomposition into uniform sphere measures of positive radii.
+Take a nonnegative \(g\in C_c(\R)\) and
+\(f_L(x)=g(|x|-L)\). At \(x=(L+s)e_1\), for every fixed \(t\),
+\[
+ A^K_{t,0} f_L(x)\ \longrightarrow\ \int g(s+t y_1)\dd K(y),
+\]
+since \(|(L+s)e_1+ty|-L\to s+t y_1\). Divide the input and
+output \(p\)-th powers of the norms by \(s_{d-1}L^{d-1}\).
+The input tends to \(\int |g|^p\), and Fatou's lemma for any
+finite maximum gives at least the corresponding one-dimensional
+output moment. Lemma~\ref{lem:line} proves
+\(N_p^\rad(K,0)\ge p'\) in every such dimension.
+
+For the upper bound the centered spherical maximal operator
+dominates every centered radial probability average. Its norm
+tends to \(p'\) by \cite[Theorem 1.3]{CW} and the sharp heat
+norm in \cite{CHMNW}. This proves uniform convergence and
+in particular answers all four parts of the question.
+\end{proof}
+
+\section{Dilation and translation for arbitrary symmetric convex bodies}
+\label{sec:product}
+
+For a symmetric convex body \(K=-K\subset\R^d\) with nonempty
+interior, use the body's own norm for the displacement. Write
+\[
+ T_{K,b,t} f(x)=\sup_{h\in bK}\frac1{|tK|}
+                    \int_{x+t h+tK}|f(y)|\dd y,\qquad
+ \begin{aligned}
+ F_p(K,b)&=\|T_{K,b,1}\|_{p\to p},\\
+ U_p(K,b)&=\|\sup_{t>0} T_{K,b,t}\|_{p\to p}.
+ \end{aligned}
+\]
+Here \(b\in[0,1]\). We use \(F_p,U_p\) only for bodies, with
+Lebesgue measure on \(K\) normalized as displayed. For the unit
+Euclidean ball \(U_p\) coincides with \(N_p(B_d,b)\). We show
+that allowing all dilations changes the norm by at most a polynomial
+factor, even when the freedom to translate makes it exponentially
+large. The distinction is important for products. A single dilation
+must serve all factors, whereas translation can be chosen separately
+in each factor.
+
+\begin{theorem}\label{th:localize}
+For each fixed \(1<p<\infty\), uniformly in \(d\ge1\),
+symmetric convex bodies and \(0\le b\le1\),
+\begin{equation}\label{eq:static}
+ F_p(K,b)\le U_p(K,b)\le C_p(d\log(2d))^{1/p} F_p(K,b).
+\end{equation}
+For any bodies \(K_i\subset\R^{d_i}\) and \(d=\sum_i d_i\),
+\begin{equation}\label{eq:product}
+ \prod_i F_p(K_i,b)\le U_p\left(\prod_i K_i,b\right)
+       \le C_p(d\log(2d))^{1/p}\prod_i F_p(K_i,b).
+\end{equation}
+In particular
+\(\lim_{n\to\infty}U_p(K^n,b)^{1/n}=F_p(K,b)\).
+\end{theorem}
+
+For comparison, at \(b=0\) the stronger dimension-free estimate
+for unconditional bodies was recently proved by Mirek, Niksiński,
+Szarek and Wróbel \cite{MNSW}. Our purpose is to isolate the cost of
+translation, which is already present at a single scale.
+
+The localization argument uses the randomly translated grids
+of the type employed by Naor and Tao \cite{NT} in their
+weak-type localization theorem for centered averages. To retain
+a strong norm for translated averages we sum only the part of
+a fine conditional expectation that is more than twice its coarse
+counterpart. Its cost is bounded by a telescoping convexity deficit.
+
+\begin{proof}
+An invertible linear change of variables leaves the two norms
+unchanged. Choose \(d\) vectors of \(K\) maximizing the absolute
+determinant and map them to the standard basis. By convexity
+and by replacing one vector at a time in the determinant,
+\[
+ d^{-1}[-1,1]^d\subset K\subset[-1,1]^d .
+\]
+It suffices to consider finitely many octaves
+\(2^{-k}\le t\le 2^{1-k}\), followed by monotone convergence.
+On each octave choose \(O(d)\) radii \(r\) so every such \(t\)
+has
+\[
+ (1+1/d)t\le r\le (1+1/d)^2t .
+\]
+For instance take consecutive powers of \(1+1/d\) times
+\(2^{-k}\), rounding \((1+1/d)t\) upward.
+
+Use nested dyadic grids translated by a common random vector
+uniform in a cube of the largest side length needed. Let \(E_j\)
+be averaging on cubes of side \(2^{-j}\), and take
+\(m=\lceil\log_2(128d^2)\rceil\).
+For fixed \(x,k\), with probability at least \(1/2\) the cube
+of side \(2^{-k+m}\) containing \(x\) contains
+\(x+[-32,32]^d 2^{-k}\), by a union bound over coordinates.
+Call this event good for \(x,k\).
+
+For nonnegative \(f\), fixed \(h\in bK\), and \(r\) as above,
+every cube of side \(2^{-k-m}\) meeting \(x+th+tK\)
+lies in \(x+th+rK\), since its coordinate diameter is at most
+\((r-t)/d\). Also \(th/r\in bK\) and \((r/t)^d\le e^2\).
+On the good event the enlarged ball lies in the coarse cube
+of \(x\). Therefore, with
+\[
+ u_k=E_{k+m}f,\quad v_k=E_{k-m}f,\quad
+ g_k=u_k\one_{\{u_k>2v_k\}},
+\]
+we have on that event
+\[
+ \sup_{2^{-k}\le t\le2^{1-k}}T_{K,b,t}f(x)
+       \le e^2\left(2v_k(x)+\max_r T_{K,b,r}g_k(x)\right).
+\]
+At each \(x\) choose an octave attaining the largest left side,
+independently of the grid. Its good event has probability at least
+\(1/2\), so the \(p\)-th power of the desired norm on the finite
+range is bounded by a constant times the grid expectation of
+\[
+ \|\sup_j E_j f\|_p^p + d F_p(K,b)^p\sum_k\|g_k\|_p^p .
+\]
+Here all fixed radii have the same norm by scaling.
+
+Doob's inequality controls the first term. For \(u,v\ge0\),
+\[
+ u^p\one_{\{u>2v\}}\le C_p\big[u^p-v^p-pv^{p-1}(u-v)\big]
+\]
+by strict convexity and homogeneity. The last term integrates
+to zero for \(u=u_k,v=v_k\), by nested conditioning.
+Summing differences of \(\|E_j f\|_p^p\) gives
+\(\sum_k\|g_k\|_p^p\le 2m C_p\|f\|_p^p\).
+Since \(F_p(K,b)\ge1\), this proves \eqref{eq:static}.
+For products, positivity bounds the fixed-scale operator by
+successive fixed-scale operators in the separate variables.
+Fubini gives the upper bound by the product of their norms,
+and product inputs give equality. This proves \eqref{eq:product}.
+\end{proof}
+
+At the endpoints the body norms have elementary formulas.
+For \(p=\infty\) both are one. For \(p=1\),
+\[
+ F_1(K,b)=(1+b)^d,\qquad U_1(K,b)=\infty .
+\]
+Indeed all translates lie in the enlarged body, and a unit-mass
+approximation to the point mass at zero gives the matching
+fixed-scale bound by Fatou on the interior of \((1+b)K\).
+At all scales the centered averages of \(\one_K\) have a lower
+bound \((1+\|x\|_K)^{-d}\), which is not integrable.
+Similarly, every radial log-concave probability density dominates
+a positive multiple of a uniform ball density about zero. Thus its
+strong \(L^1\) maximal norm is infinite even on radial inputs, and
+the \(L^\infty\) norm is one.
+
+One consequence for the Euclidean ball is a smaller polynomial
+factor when the aperture is fixed. In the proof of
+Proposition~\ref{prop:ball}, use \(q=p\) at a fixed scale and
+keep the spherical average of \(|f|^p\) instead of the centered
+maximal function in \eqref{eq:point}. To cover every \(\beta\le b\)
+at once, use cap fraction one for \(r\le1\), and
+\(\sup_{0\le\beta\le b} C_\beta(r)\) for \(r>1\).
+For \(1<r<\sqrt{1+b^2}\) the best \(\beta\) is
+\(\sqrt{r^2-1}\), so \eqref{eq:cap} gives
+\(C_\beta(r)\le r^{-(d-1)}/2\). For larger \(r\) the best
+choice is \(b\), by differentiation of \(T(r)\) in \(\beta\).
+Thus the inner range contributes at most
+\[
+ 1+d\int_1^{\sqrt{1+b^2}}r^{(d-1)/p}\dd r
+            \le C_p e^{d\phi_p(b)} \quad (0\le b\le1),
+\]
+and the outer range at most
+\(C_p(1+\sqrt d\, b)^{1/p} e^{d\phi_p(b)}\)
+by \eqref{eq:capintegral}. Jensen and Fubini give
+the corresponding fixed-scale bound, since every spherical
+average preserves integrals. We obtain
+\begin{equation}\label{eq:poly}
+ N_p(B_d,b)\le C_p(d\log(2d))^{1/p}
+                (1+\sqrt d\,b)^{1/p}e^{d\phi_p(b)}.
+\end{equation}
+
+\subsection{The exponential base for cubes}
+
+Put \(Q_p(b)=F_p([-1,1],b)\). For \(C_d=[-1,1]^d\),
+Theorem~\ref{th:localize} gives
+\[
+        \log U_p(C_d,b)=d\log Q_p(b)+O_p(\log(2d)).
+\]
+The following comparison shows that the base depends on the
+averaging body even for uncentered operators.
+\begin{theorem}\label{th:cubes}
+For every \(1<p<\infty\),
+\[
+ 2\left(\frac{a^a}{(1+a)^{1+a}}\right)^{1/2}
+     < \lim_{d\to\infty} U_p(C_d,1)^{1/d}
+     =Q_p(1)<2^{1/p}.
+\]
+For small \(b\) the base has the expansion
+\begin{equation}\label{eq:small}
+ \log Q_p(b)=\frac{3b^2}{2(p-1)}+O_p(b^3).
+\end{equation}
+In particular if \(b\to0\) with \(db^2/\log d\to\infty\),
+the ratio \(\log U_p(C_d,b)/\log N_p(B_d,b)\) tends to three.
+\end{theorem}
+
+Here is a finite-dimensional formula for the cubical base, including
+an error bound. It uses only interval averages on a uniform grid.
+For integers \(m,L\ge1\) and sequences \(v\) supported on
+\(\{0,\ldots,m(L+4)-1\}\), set
+\[
+ (D_{m,b}v)_j=\max_{|k|\le\lfloor mb\rfloor}
+      \frac{1}{2m}\sum_{i=-m}^{m-1}|v_{j+k+i}|\qquad(j\in\mathbb Z)
+\]
+and let \(q_{m,L}\) be its \(\ell^p\) norm as an operator on
+these sequences. Only finitely many output entries can be nonzero.
+Then, with \(c_p=2\cdot 8^{1/p}\),
+\begin{equation}\label{eq:cubegrid}
+ q_{m,L}-c_pm^{-a}\le Q_p(b)
+   \le (1+4/L)^{1/p}(q_{m,L}+c_pm^{-a}).
+\end{equation}
+To verify this, write \(Af(x)=\tfrac12\int_{-1}^1 f(x+y)\dd y\)
+and \(T_b f(x)=\sup_{|h|\le b}A|f|(x+h)\).
+On each grid cell \([j/m,(j+1)/m)\), every allowed center is
+within \(2/m\) of a center in the displayed discretization, and
+conversely. The symmetric difference of the averaging intervals
+has measure at most \(4/m\), so Hölder bounds the pointwise
+difference by
+\(\tfrac12(4/m)^a(\int_{x-4}^{x+4}|f|^p)^{1/p}\).
+Grid averages use only the cell means of \(|f|\), which decrease
+the input norm, and all nonnegative sequences are realized by
+step functions. This proves the two comparisons for inputs on
+\([0,L+4]\). Finally restrict the output to \([u,u+L]\)
+and the input to \([u-2,u+L+2]\), and integrate the resulting
+\(p\)-th power inequality in \(u\).
+
+\begin{proof}[Proof of the strict comparisons in Theorem~\ref{th:cubes}]
+For \(b=1\) the test \(\one_{[-1,1]}\) gives
+\(Q_p(1)^p\ge1+2/(p+1)\) by integrating the two linear tails.
+The competing base to the \(p\)-th power is
+\[
+ B(p)=e^{p\phi_p(1)}
+     =\max_{0\le z\le1}\sqrt{2+2z}\,(1-z^2)^{(p-1)/2}.
+\]
+It decreases with \(p\). For \(1<p\le2\),
+\[
+ B(p)\le\sqrt{4p/(2p-1)}<1+\frac{2}{p+1},
+\]
+since the difference after squaring and clearing denominators
+has sign \((p-1)(-2p^2+p+9)>0\).
+For \(2\le p\le5/2\),
+\(B(p)\le8/(3\sqrt3)<11/7\).
+For \(p\ge5/2\), test instead on \(e^{-x^2/(2p)}\),
+using the center nearest to zero. Jensen's inequality yields
+\[
+ Q_p(1)^p\ge e^{-1/6}(1+\sqrt{2/\pi})
+       >1.51>\sqrt{5/2}\,(15/16)^{3/4}=B(5/2).
+\]
+Indeed the mean of the squared argument is
+\((|x|-1)_+^2+1/3\). The strict numerical comparison follows
+already from \(\pi<22/7\) and the cubic Taylor lower bound for
+\(e^{-1/6}\).
+
+For the opposite comparison define, for \(f\ge0\),
+\[
+ D_f(x)=\tfrac12\int_{x-2}^{x+2} f(y)^p\dd y-T_1 f(x)^p\ge0 .
+\]
+There exists \(\epsilon_p>0\) such that
+\(\int_{-2}^3 D_f\ge\epsilon_p\) whenever
+\(\int_0^1 f^p=1,\ \int_{-4}^5 f^p\le18\).
+Otherwise take a weakly convergent subsequence in \(L^p([-4,5])\).
+All interval averages of length two in this range converge
+uniformly, by compactness of their indicator functions in
+\(L^{p'}\). Hence \(T_1 f_j\) converges uniformly on \([-2,3]\).
+Weak lower semicontinuity and Fatou give zero integrated deficit
+for the limit \(f\), so \(D_f=0\) everywhere there by continuity.
+The limit has \(T_1 f>0\) somewhere on \([0,1]\), since the
+first term of \(D_{f_j}\) is at least \(1/2\) on that interval.
+At such a point \(x\), equality forces \(f\) to be a positive
+constant on a length-two interval containing \(x\) and zero on
+the rest of \([x-2,x+2]\), almost everywhere. Choose \(x'\) in
+an open gap in this window adjacent to that interval, sufficiently
+close to its endpoint. Its window meets the positive interval
+in positive measure, so equality at \(x'\) requires a positive
+constant on an interval of length two containing \(x'\).
+This contradicts vanishing around \(x'\).
+
+For the unit intervals with integer endpoints, discard those for
+which the \(p\)-th mass on the corresponding length-nine window
+exceeds 18 times that on the unit interval. Their total mass
+is at most half of \(\int f^p\), by bounded overlap. Applying the
+local inequality on the others by homogeneity yields
+\(\int D_f\ge(\epsilon_p/10)\int f^p\), proving the strict
+upper bound.
+\end{proof}
+
+\subsection{The quadratic term for cubes}
+
+The factor three in \eqref{eq:small} is the reciprocal of the
+variance of the uniform measure on \([-1,1]\). Recovering this
+coefficient in the upper bound requires control of the two endpoints
+of a moving interval by the Jensen deficit of its average. The
+following variation estimate has the sharp leading coefficient.
+
+\begin{lemma}\label{lem:variation}
+For smooth nonnegative compactly supported \(f\) on \(\R\) with
+\(\|f\|_p=1\), let \(\Delta=1-\|Af\|_p^p\). Then
+\[
+ \int_{\R} |((Af)^p)'|\le
+       \sqrt{\frac{6p}{p-1}}\sqrt{\Delta}+C_p\Delta .
+\]
+\end{lemma}
+\begin{proof}
+Write \(F=f^{p/2},\ Z=(Af)^{p/2}\), let \(U_y\) be translation by
+\(y\), so \(U_yF(x)=F(x+y)\), and let \(h\) be uniform on
+\([-1,1]\). Put
+\[
+ B(t,z)=t^2-z^2-p z^{2-2/p}(t^{2/p}-z^{2/p})\qquad(t,z\ge0).
+\]
+Then \(\E_h\int B(U_h F,Z)=\Delta\). We will use
+\begin{align}
+ (t-z)^2&\asymp_p B(t,z),\label{eq:tay1}\\
+ z|t-z|&\le\sqrt{\frac{p}{2(p-1)}}\,z\sqrt{B(t,z)}
+                          +C_p(t-z)^2.\label{eq:tay2}
+\end{align}
+Indeed, when \(z=1\), the ratio \(B(t,1)/(t-1)^2\) is positive
+by strict convexity of \(u^p\) and extends continuously with values
+\(2(p-1)/p\) at one and 1 at infinity. Its first-order expansion
+at one gives \eqref{eq:tay2} there, and the quadratic error suffices
+elsewhere. Homogeneity and the case \(z=0\) give both estimates.
+
+Let \(s(\xi)=\sin(\xi)/\xi\), using the Fourier convention in which
+\(U_y\) has multiplier \(e^{iy\xi}\) and Plancherel is isometric.
+Since \(AF\) minimizes the mean squared deviation,
+\[
+ \int (1-s^2)|\widehat F|^2
+   =\E_h\|U_h F-AF\|_2^2
+   \le\E_h\|U_h F-Z\|_2^2\le C_p\Delta.
+\]
+The bound \(1-s^2\gtrsim\min(1,\xi^2)\) gives
+\(\|U_y F-F\|_2\le C_p(1+|y|)\sqrt\Delta\).
+Averaging in \(|y|\le1\) and using the preceding estimate gives
+\(\|Z-F\|_2\le C_p\sqrt\Delta\), hence also
+\begin{equation}\label{eq:ztranslate}
+ \|U_y Z-Z\|_2\le C_p(1+|y|)\sqrt\Delta .
+\end{equation}
+In particular the squared deviations of \(U_{\pm1}F\) from \(Z\)
+are \(O_p(\Delta)\) in \(L^1\). Write \(D=(U_1-U_{-1})/2\).
+Since \((Af)'=Df\), using the identity
+\[
+ p z^{2-2/p}(t^{2/p}-z^{2/p})
+       =2z(t-z)+(t-z)^2-B(t,z)
+\]
+at the endpoints yields
+\begin{equation}\label{eq:vfirst}
+ \int |((Af)^p)'|\le 2\int Z|DF|+C_p\Delta .
+\end{equation}
+
+We recover \(DF\) from all the deviations, with a sharp square
+norm bound. Let \(L_h\) have multiplier
+\[
+ \ell_h(\xi)=i\sin\xi\,
+             \frac{e^{-ih\xi}-s(\xi)}{1-s(\xi)^2},
+\]
+extended by continuity at zero. Direct averaging gives
+\begin{equation}\label{eq:factors}
+ DF=\E_h L_h(U_h F-Z),\qquad
+ \E_h|\ell_h(\xi)|^2=\frac{\sin^2\xi}{1-s(\xi)^2}\le 3.
+\end{equation}
+For the inequality, it suffices to check
+\(\sin^2\xi\le3\xi^2/(3+\xi^2)\). This holds for \(\xi^2\ge3/2\)
+since the right side is at least one. For \(\xi^2\le3/2\), the
+alternating series for \(\cos(2\xi)\) gives
+\(s^2\le1-\xi^2/3+2\xi^4/45\le(1+\xi^2/3)^{-1}\).
+
+Each \(L_h\) is convolution by a finite signed measure whose
+mass in total variation and first absolute moment are uniformly
+bounded. To see this subtract the two-atom multiplier
+\(i\sin\xi\,e^{-ih\xi}\). The remainder is
+\[
+ i\sin\xi\,\frac{e^{-ih\xi}s^2-s}{1-s^2}.
+\]
+Its singularity at zero is removable, with uniformly bounded
+derivatives through order two near zero. At infinity these derivatives
+and the function itself are \(O(1/|\xi|)\), uniformly for
+\(|h|\le1\). By Plancherel its convolution kernel \(k_h\) satisfies
+\(\|(1+x^2)k_h\|_2\le C\), giving the assertion by Cauchy--Schwarz.
+
+Take \(\eta=\operatorname{sgn}(DF)\). The moment bound and
+\eqref{eq:ztranslate} give
+\[
+ \|L_h^*(\eta Z)-Z L_h^*\eta\|_2\le C_p\sqrt\Delta,\qquad
+ \|L_h^*\eta\|_\infty\le C.
+\]
+By \eqref{eq:factors} and Plancherel,
+\((\E_h\|Z L_h^*\eta\|_2^2)^{1/2}
+  \le\sqrt3\|\eta Z\|_2+C_p\sqrt\Delta\le\sqrt3+C_p\sqrt\Delta\).
+Consequently
+\begin{align*}
+ \int Z|DF|
+ &=\E_h\langle L_h^*(\eta Z),U_h F-Z\rangle\\
+ &\le \E_h\int Z|L_h^*\eta|\,|U_h F-Z|+C_p\Delta\\
+ &\le \sqrt{\frac{p}{2(p-1)}}\,
+      (\E_h\|Z L_h^*\eta\|_2^2)^{1/2}\sqrt\Delta+C_p\Delta .
+\end{align*}
+In the last line we used \eqref{eq:tay2} and Cauchy--Schwarz in
+\(x,h\). Inserting this in \eqref{eq:vfirst} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:small}]
+For \(g=(Af)^p\), moving up to \(b\) in either direction increases
+\(g(x)\) by at most the sum of the integrals of \((g')_+\)
+over \([x,x+b]\) and of \((g')_-\) over \([x-b,x]\).
+Fubini and Lemma~\ref{lem:variation} now give
+\[
+ \|T_b f\|_p^p
+ \le 1-(1-C_pb)\Delta+b\sqrt{\frac{6p}{p-1}}\sqrt\Delta
+ \le 1+\frac{3p}{2(p-1)}b^2+O_p(b^3).
+\]
+Here we maximize over \(\sqrt\Delta\) for sufficiently small \(b\).
+The estimate extends by density, for instance using
+\(T_b f(x)\le \tfrac12\int_{x-2}^{x+2}|f|\).
+
+For the reverse inequality take \(f_\lambda(x)=e^{-\lambda|x|}\).
+Since \(Af_\lambda\) is even and decreasing on the positive half-line,
+\[
+ \|T_b f_\lambda\|_p^p
+    =\|Af_\lambda\|_p^p+2b(Af_\lambda(0))^p .
+\]
+For \(|x|>1\), the Jensen deficit
+\(A(f_\lambda^p)-(Af_\lambda)^p\) equals \(f_\lambda(x)^p\) times
+\[
+ \frac{\sinh(p\lambda)}{p\lambda}
+       -\left(\frac{\sinh\lambda}{\lambda}\right)^p
+  =\frac{p(p-1)}6\lambda^2+O_p(\lambda^4).
+\]
+On \([-1,1]\) it is \(O_p(\lambda^2)\) by Taylor expansion at one.
+Dividing by \(\|f_\lambda\|_p^p=2/(p\lambda)\) gives a norm ratio
+to the power \(p\) of
+\[
+ 1-\frac{p(p-1)}6\lambda^2+p b\lambda
+       +O_p(\lambda^3+b\lambda^2).
+\]
+Taking \(\lambda=3b/(p-1)\) proves the expansion. The ratio of the
+two logarithms in Theorem~\ref{th:cubes} follows from
+Theorems~\ref{th:extreme} and~\ref{th:localize} and the unit ball
+case of Theorem~\ref{th:profile}.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section*{Acknowledgment}
+I asked that the search for a new problem give priority to questions
+with a substantial mathematical audience, and that a successful
+example be followed by a search for a broader theorem. Here the
+diameter-ball test of Grafakos and Montgomery-Smith led to the
+study of moving centers and general radial log-concave averages.
+Astra, an AI assistant from OpenAI, located the earlier results,
+selected this problem, developed the proofs and drafted the manuscript.
+In a separate review Astra checked the leading constants and identified
+the dimension restriction in Lemma~\ref{lem:spheres}.
+
+\Needspace{10\baselineskip}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2bp}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{CHMNW}
+V. Ciccone, M. Hormozi, J. Madrid, J. Niksiński and B. Wróbel,
+On \(L^p\) norms of maximal operators,
+\href{https://arxiv.org/abs/2610.10247}{arXiv:2610.10247} (2026).
+
+\bibitem{CW}
+V. Ciccone and B. Wróbel,
+High-dimensional limits and extremizers for maximal functions
+associated with log-concave densities,
+\href{https://arxiv.org/abs/2607.06041}{arXiv:2607.06041} (2026).
+
+\bibitem{DGM}
+L. Deleaval, O. Guédon and B. Maurey,
+Dimension free bounds for the Hardy--Littlewood maximal operator
+associated to convex sets,
+\emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{27} (2018), 1--198.
+
+\bibitem{GMS}
+L. Grafakos and S. Montgomery-Smith,
+\href{https://arxiv.org/abs/math/9412218}{Best constants for uncentred maximal functions},
+\emph{Bull. London Math. Soc.} \textbf{29} (1997), 60--64.
+
+\bibitem{IJN}
+P. Ivanisvili, B. Jaye and F. Nazarov,
+Lower bounds for uncentered maximal functions in any dimension,
+\href{https://arxiv.org/abs/1602.05895}{arXiv:1602.05895} (2016).
+
+\bibitem{KWZ}
+M. Kucharski, B. Wróbel and J. Zienkiewicz,
+\href{https://arxiv.org/abs/2305.09279}{Dimension-free \(L^p\)
+estimates for higher order maximal Riesz transforms in terms of
+the Riesz transforms}, \emph{Anal. PDE} \textbf{19} (2026), 627--657.
+
+\bibitem{Madrid}
+J. Madrid, The norm of the centered Hardy--Littlewood maximal operator,
+\href{https://arxiv.org/abs/2609.12440}{arXiv:2609.12440} (2026).
+
+\bibitem{MNSW}
+M. Mirek, J. Niksiński, T. Z. Szarek and B. Wróbel,
+Dimension-free bounds for Hardy--Littlewood maximal functions
+over unconditional convex bodies,
+\href{https://arxiv.org/abs/2612.25621}{arXiv:2612.25621} (2026).
+
+\bibitem{NT}
+A. Naor and T. Tao,
+\href{https://arxiv.org/abs/0912.1140}{Random martingales and localization of maximal inequalities},
+\emph{J. Funct. Anal.} \textbf{259} (2010), 731--779.
+
+\bibitem{Stein}
+E. M. Stein, Maximal functions. I. Spherical means,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{73} (1976), 2174--2175.
+\end{thebibliography}
+\end{document}
